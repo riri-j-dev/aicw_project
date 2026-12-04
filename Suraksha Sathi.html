@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Discreet default title so browser history never logs sensitive keywords -->
+<title id="page-doc-title">IMD Weather & Mandi Update — Local Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Modern Minimalist High-Contrast Design System (Ages 18–50 Friendly) */
+  :root {
+    --bg-page: #F6F7FB;
+    --card-bg: #FFFFFF;
+    --text-primary: #111827;   /* Deep Charcoal Ink - High Contrast */
+    --text-secondary: #1F2937;
+    --text-muted: #4B5563;
+    --emerald-primary: #047857;
+    --emerald-dark: #065F46;
+    --indigo-dark: #1E1B4B;
+    --emergency-rose: #BE123C;
+    --font-scale: 1;
+  }
+
+  /* Font Scale Modes */
+  body.font-normal { --font-scale: 1; font-size: 16.5px; }
+  body.font-large  { --font-scale: 1.15; font-size: 19px; }
+  body.font-xlarge { --font-scale: 1.3; font-size: 21.5px; }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(16, 185, 129, 0.11) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+      #F6F7FB;
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  /* Scalable Typography Classes that respond to A+ Toggle */
+  .t-title { font-size: calc(1.8rem * var(--font-scale)); line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+  .t-h2    { font-size: calc(1.22rem * var(--font-scale)); line-height: 1.35; font-weight: 800; letter-spacing: -0.01em; }
+  .t-q     { font-size: calc(1.12rem * var(--font-scale)); line-height: 1.42; font-weight: 700; color: #111827; }
+  .t-body  { font-size: calc(1.02rem * var(--font-scale)); line-height: 1.68; font-weight: 500; color: #1F2937; }
+  .t-label { font-size: calc(0.94rem * var(--font-scale)); line-height: 1.45; font-weight: 700; color: #1F2937; }
+  .t-sm    { font-size: calc(0.86rem * var(--font-scale)); line-height: 1.4;  font-weight: 600; }
+
+  /* Main App Container & Phone Frame Mode */
+  .app-shell {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @media (min-width: 640px) {
+    .app-shell:not(.phone-frame) {
+      margin: 22px auto 48px auto;
+      border-radius: 32px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.11), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+  }
+  .app-shell.phone-frame {
+    max-width: 430px;
+    margin: 20px auto 48px auto;
+    border: 11px solid #111827;
+    border-radius: 44px;
+    box-shadow: 0 32px 80px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+    overflow: hidden;
+    background-color: #FFFFFF;
+  }
+
+  /* Sticky Top Emergency Exit Bar */
+  .safety-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9990;
+    background: linear-gradient(90deg, #881337 0%, #9F1239 50%, #BE123C 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    box-shadow: 0 8px 24px -6px rgba(136, 19, 55, 0.35);
+  }
+
+  /* Clean Minimal Utility Toolbar */
+  .utility-bar {
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    color: #F8FAFC;
+    padding: 8px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Modern Aurora Hero Header */
+  .hero-banner {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 12% 85%, rgba(129, 140, 248, 0.22) 0%, transparent 45%),
+      linear-gradient(135deg, #0F172A 0%, #1E1B4B 48%, #064E3B 100%);
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Modern Minimalist Card Surface */
+  .hc-card {
+    background-color: #FFFFFF;
+    color: #111827;
+    border: 1px solid #E5E7EB;
+    border-radius: 22px;
+    box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .hc-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.10);
+  }
+
+  /* Active Speaking Card Highlight */
+  .hc-card.speaking-active,
+  .hc-card.speaking-active .faq-header,
+  .hc-card.speaking-active .faq-body {
+    background-color: #ECFDF5 !important;
+  }
+  .hc-card.speaking-active {
+    border: 2px solid #059669 !important;
+    box-shadow: 0 14px 36px -6px rgba(5, 150, 105, 0.22), 0 0 0 4px rgba(16, 185, 129, 0.12) !important;
+  }
+
+  /* Accordion Body Visibility */
+  .faq-body {
+    display: none;
+  }
+  .faq-card.open .faq-body {
+    display: block;
+    animation: fadeSlideDown 0.22s ease-out;
+  }
+  .faq-card.open .faq-chevron {
+    transform: rotate(180deg);
+  }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section reveal animation */
+  .tab-panel-anim {
+    animation: fadeSlideDown 0.24s ease-out;
+  }
+
+  /* Equalizer Bars Animation for Active Audio */
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+  }
+  .eq-bar {
+    width: 3px;
+    background-color: #059669;
+    border-radius: 2px;
+    animation: eqBounce 0.8s infinite ease-in-out;
+  }
+  .eq-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+  .eq-bar:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+  .eq-bar:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+  @keyframes eqBounce {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1); }
+  }
+
+  /* Floating AI Assistant Drawer */
+  .chat-drawer {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    width: 390px;
+    max-width: calc(100vw - 24px);
+    height: 560px;
+    max-height: calc(100vh - 140px);
+    background-color: #FFFFFF;
+    color: #111827;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 26px;
+    box-shadow: 0 32px 80px -12px rgba(15, 23, 42, 0.28);
+    z-index: 9985;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .chat-drawer {
+      right: 12px;
+    }
+  }
+  .chat-drawer.open {
+    display: flex;
+    animation: fadeSlideDown 0.2s ease-out;
+  }
+
+  /* Pulse indicator */
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    background: #34D399;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  }
+
+  /* Mic recording pulse */
+  .mic-recording {
+    background: #E11D48 !important;
+    color: #FFFFFF !important;
+    animation: pulseRed 1.2s infinite;
+  }
+  @keyframes pulseRed {
+    0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.65); }
+    70% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+  }
+</style>
+</head>
+<body class="font-normal">
+
+<!-- ==================== DECOY WEATHER & MANDI SCREEN OVERLAY (Shared Phone Safety) ==================== -->
+<div id="decoy-weather-screen" class="fixed inset-0 z-[10000] bg-slate-50 text-slate-900 hidden overflow-y-auto" role="region" aria-label="Weather and Market Update">
+  <div class="max-w-2xl mx-auto p-4 sm:p-6">
+    <div class="flex items-center justify-between bg-gradient-to-r from-sky-900 to-indigo-900 text-white p-4 sm:p-5 rounded-3xl shadow-lg mb-5 gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl" aria-hidden="true">⛅</span>
+        <div>
+          <h1 id="decoy-title" class="font-extrabold text-lg sm:text-xl leading-tight text-white">भारतीय मौसम एवं मंडी भाव (IMD Weather &amp; Mandi)</h1>
+          <p id="decoy-subtitle" class="text-xs sm:text-sm text-sky-100 font-medium">दैनिक कृषि और क्षेत्रीय तापमान सूचना केंद्र</p>
+        </div>
+      </div>
+      <!-- Return trigger -->
+      <button type="button" id="decoy-return-top-btn" onclick="toggleDecoyMode(false)" class="bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm px-4 py-2 rounded-full font-bold cursor-pointer shadow-sm shrink-0 transition">
+        29°C | ↻ वापस जाएं
+      </button>
+    </div>
+
+    <div id="decoy-weather-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <!-- Populated dynamically per language -->
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm mb-5">
+      <h2 id="decoy-mandi-heading" class="font-bold text-slate-900 text-base mb-3">🌾 आज के प्रमुख मंडी व सब्ज़ी भाव (Daily Rates - ₹/Quintal)</h2>
+      <div id="decoy-mandi-list" class="divide-y divide-slate-100 text-sm sm:text-base font-semibold text-slate-800">
+        <!-- Populated dynamically per language -->
+      </div>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-slate-900 font-semibold flex flex-wrap items-center justify-between gap-3">
+      <span id="decoy-tip-text">💡 <strong>घरेलू टिप:</strong> हरी सब्जियों को ताज़ा रखने के लिए सूती कपड़े में लपेटकर रखें।</span>
+      <button type="button" id="decoy-return-bottom-btn" onclick="toggleDecoyMode(false)" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-full font-bold whitespace-nowrap cursor-pointer transition">
+        वापस जाएं (Return)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NON-BLOCKING HIGH-CONTRAST TOAST ==================== -->
+<div id="app-toast" role="status" aria-live="polite" class="fixed top-20 left-1/2 -translate-x-1/2 z-[9999] bg-slate-900/95 backdrop-blur-md text-white px-5 py-3 rounded-full shadow-2xl text-sm font-bold hidden items-center gap-2 border border-white/15">
+  <span id="app-toast-text">सूचना</span>
+</div>
+
+<!-- ==================== PRIVACY & BROWSER HISTORY SHIELD MODAL ==================== -->
+<div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="priv-modal-title" onclick="if(event.target === this) togglePrivacyModal(false)" class="fixed inset-0 z-[9995] bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div class="bg-white text-slate-900 border border-slate-200 rounded-3xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl" aria-hidden="true">🛡️</span>
+        <h3 id="priv-modal-title" class="font-extrabold text-lg sm:text-xl text-slate-900">
+          ब्राउज़र हिस्ट्री और गोपनीयता सुरक्षा कैसे काम करती है?
+        </h3>
+      </div>
+      <button type="button" id="priv-x-btn" aria-label="Close privacy dialog" onclick="togglePrivacyModal(false)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full text-base font-bold w-8 h-8 flex items-center justify-center cursor-pointer transition">✕</button>
+    </div>
+
+    <div id="priv-modal-body" class="space-y-3 t-body text-slate-800 font-medium leading-relaxed">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2">
+      <button type="button" onclick="toggleDecoyMode(true); togglePrivacyModal(false);" id="priv-test-decoy-btn" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-sm px-4 py-2.5 rounded-full cursor-pointer transition">
+        ⛅ मौसम स्क्रीन टेस्ट करें
+      </button>
+      <button type="button" onclick="togglePrivacyModal(false)" id="priv-close-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-6 py-2.5 rounded-full cursor-pointer shadow-sm transition">
+        समझ गई (Got It)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== STICKY EMERGENCY CAMOUFLAGE BAR ==================== -->
+<div class="safety-top-bar">
+  <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-rose-50">
+      <span aria-hidden="true">🔒</span>
+      <span id="exit-bar-text">सुरक्षित निकास: किसी के आने पर लाल बटन दबाएं</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <!-- Instant In-Page Weather Decoy Toggle -->
+      <button type="button" onclick="toggleDecoyMode(true)" id="decoy-btn" class="bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 cursor-pointer shadow-sm">
+        <span aria-hidden="true">🌤️</span> <span id="decoy-btn-text">मौसम स्क्रीन (Hide Screen)</span>
+      </button>
+      <!-- History-Replacing Panic Exit -->
+      <button type="button" onclick="executeQuickExit()" class="bg-white hover:bg-rose-50 text-rose-900 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+        <span aria-hidden="true">✕</span> <span id="exit-btn-text">तुरंत बंद करें (Quick Exit)</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CLEAN ACCESSIBILITY & VIEWPORT BAR ==================== -->
+<div class="utility-bar">
+  <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <!-- Left: Large Text (A+) Accessibility Controls -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span id="font-size-label" class="text-xs font-semibold text-slate-300 mr-1">👓 अक्षर का आकार (Text Size):</span>
+      <button type="button" onclick="setFontScale('normal')" id="btn-font-normal" class="bg-emerald-400 text-slate-950 font-bold px-2.5 py-1 rounded-full text-xs cursor-pointer shadow-sm transition">
+        A सामान्य
+      </button>
+      <button type="button" onclick="setFontScale('large')" id="btn-font-large" class="bg-white/10 hover:bg-white/20 text-slate-100 font-bold px-2.5 py-1 rounded-full text-sm cursor-pointer transition">
+        A+ बड़ा (Large)
+      </button>
+      <button type="button" onclick="setFontScale('xlarge')" id="btn-font-xlarge" class="bg-white/10 hover:bg-white/20 text-slate-100 font-bold px-2.5 py-1 rounded-full text-base cursor-pointer transition">
+        A++ बहुत बड़ा
+      </button>
+      <button type="button" onclick="togglePrivacyModal(true)" class="bg-white/10 hover:bg-white/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer ml-1 transition">
+        <span aria-hidden="true">🛡️</span> <span id="toolbar-privacy-btn">गोपनीयता सुरक्षा</span>
+      </button>
+    </div>
+
+    <!-- Right: Clean Desktop / Phone Mode Switchers -->
+    <div class="flex items-center gap-1 ml-auto bg-white/10 p-1 rounded-full">
+      <button type="button" id="btn-view-desktop" onclick="setViewMode('desktop')" class="bg-white text-slate-950 font-bold px-3 py-1 rounded-full text-xs cursor-pointer shadow-sm transition">
+        🖥️ Desktop
+      </button>
+      <button type="button" id="btn-view-mobile" onclick="setViewMode('mobile')" class="text-slate-200 hover:text-white font-semibold px-3 py-1 rounded-full text-xs cursor-pointer transition">
+        📱 Phone Mode
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APPLICATION SHELL ==================== -->
+<div class="app-shell" id="app-frame">
+
+  <!-- MODERN AURORA HERO HEADER -->
+  <header class="hero-banner p-6 sm:p-9">
+    <div class="relative z-10 flex flex-wrap items-start justify-between gap-5">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md text-emerald-200 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full mb-4 border border-white/20">
+          <span aria-hidden="true">🛡️</span>
+          <span id="hero-tag">गोपनीय कानूनी साक्षरता व आश्रय मार्गदर्शक</span>
+        </div>
+        <h1 id="hero-title" class="t-title text-white tracking-tight">
+          सुरक्षा साथी (Suraksha Sathi)
+        </h1>
+        <p id="hero-desc" class="t-body text-slate-200 font-medium mt-2.5 max-w-xl">
+          विवाहित महिलाओं के लिए घरेलू हिंसा अधिनियम (2005) के तहत कानूनी अधिकार, निःशुल्क आश्रय और वन स्टॉप सेंटर से जुड़ने का सुरक्षित माध्यम।
+        </p>
+      </div>
+
+      <!-- MODERN GLASS BILINGUAL LANGUAGE SWITCHER -->
+      <div class="bg-white/10 backdrop-blur-md p-1.5 rounded-full border border-white/20 inline-flex items-center gap-1 self-start shadow-lg" role="group" aria-label="Language Selector">
+        <button type="button" id="btn-lang-hi" onclick="changeLanguage('hi')" class="lang-pill bg-white text-slate-950 font-bold text-sm px-4 py-2 rounded-full shadow-sm cursor-pointer transition">
+          हिन्दी
+        </button>
+        <button type="button" id="btn-lang-en" onclick="changeLanguage('en')" class="lang-pill text-white/90 hover:text-white font-semibold text-sm px-4 py-2 rounded-full cursor-pointer transition">
+          English
+        </button>
+      </div>
+    </div>
+
+    <!-- ZERO-RETENTION PRIVACY STRIP -->
+    <div class="relative z-10 mt-6 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-100 font-medium">
+      <div class="flex items-center gap-2.5">
+        <span class="text-lg" aria-hidden="true">🕵️‍♀️</span>
+        <span id="privacy-text">
+          <strong>100% गोपनीय:</strong> यहाँ कोई नाम, फोन नंबर या चैट सेव नहीं होती। ब्राउज़र टैब का नाम 'मौसम पोर्टल' दिखता है।
+        </span>
+      </div>
+      <button type="button" onclick="togglePrivacyModal(true)" id="privacy-learn-link" class="bg-emerald-400/95 hover:bg-emerald-300 text-slate-950 px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer shadow-sm transition">
+        हिस्ट्री कैसे छुपाएं? →
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT BODY -->
+  <main class="p-4 sm:p-7 pb-28 space-y-6">
+
+    <!-- 24/7 EMERGENCY HELPLINE CALLOUT -->
+    <div class="bg-gradient-to-r from-rose-50 via-white to-rose-50/70 border border-rose-200 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div>
+        <div id="sos-title" class="t-h2 text-rose-950 flex items-center gap-2">
+          <span>🚨</span> तत्काल ख़तरे में हैं? (Immediate Crisis)
+        </div>
+        <div id="sos-desc" class="t-body text-slate-700 font-medium mt-1">
+          24 घंटे निःशुल्क सरकारी सहायता नंबर पर सीधे कॉल करें:
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="tel:181" id="btn-181" class="bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-bold text-sm sm:text-base px-5 py-3 rounded-full shadow-md shadow-rose-600/20 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+          📞 181 (महिला हेल्पलाइन)
+        </a>
+        <a href="tel:112" id="btn-112" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base px-5 py-3 rounded-full shadow-md shadow-slate-900/15 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+          🚨 112 (पुलिस सहायता)
+        </a>
+      </div>
+    </div>
+
+    <!-- VOICE-FIRST ACCESSIBILITY BAR WITH SPEED CONTROL -->
+    <div class="bg-gradient-to-r from-emerald-50/80 via-white to-teal-50/70 border border-emerald-200/90 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div class="flex items-start sm:items-center gap-4 max-w-xl">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-700/20 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+          🔊
+        </div>
+        <div>
+          <h2 id="audio-banner-title" class="t-h2 text-slate-900">
+            आवाज़ में सुनें (Voice-First Guide)
+          </h2>
+          <p id="audio-banner-desc" class="t-body text-slate-700 mt-0.5">
+            पढ़ने में परेशानी है? किसी भी सवाल के नीचे हरे <strong>'सुनें (▶)'</strong> बटन को दबाएं। आपका फोन आपकी भाषा में अधिकार बोलकर सुनाएगा।
+          </p>
+        </div>
+      </div>
+
+      <!-- Speed Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 ml-auto bg-slate-100 p-1.5 rounded-full border border-slate-200/80">
+        <span id="speed-label" class="t-sm text-slate-700 px-2">आवाज़ की गति:</span>
+        <button type="button" onclick="setSpeechSpeed(0.85)" id="speed-slow" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-700 text-white cursor-pointer shadow-sm transition">
+          🐢 0.85x (धीमा व स्पष्ट)
+        </button>
+        <button type="button" onclick="setSpeechSpeed(1.0)" id="speed-norm" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:text-slate-950 cursor-pointer transition">
+          1x सामान्य
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIMARY MODULE NAVIGATION TABS (Sleek Segmented Pill Bar) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 bg-slate-200/70 border border-slate-200/80 rounded-2xl" role="tablist">
+      <button type="button" role="tab" aria-selected="true" onclick="switchSection('rights')" id="tab-rights" class="tab-item bg-slate-900 text-white font-bold text-sm sm:text-base p-3 rounded-xl shadow-md text-center cursor-pointer transition">
+        📖 1. कानूनी अधिकार
+      </button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchSection('osc')" id="tab-osc" class="tab-item bg-white/80 text-slate-700 hover:bg-white hover:text-slate-950 font-semibold text-sm sm:text-base p-3 rounded-xl text-center cursor-pointer transition">
+        🏥 2. सखी केंद्र (OSC)
+      </button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchSection('safety')" id="tab-safety" class="tab-item bg-white/80 text-slate-700 hover:bg-white hover:text-slate-950 font-semibold text-sm sm:text-base p-3 rounded-xl text-center cursor-pointer transition">
+        📋 3. सुरक्षा व दस्तावेज़
+      </button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchSection('data')" id="tab-data" class="tab-item bg-white/80 text-slate-700 hover:bg-white hover:text-slate-950 font-semibold text-sm sm:text-base p-3 rounded-xl text-center cursor-pointer transition">
+        📊 4. सर्वे निष्कर्ष
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: LEGAL RIGHTS EXPLORER (DV ACT 2005) ==================== -->
+    <section id="section-rights" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 id="rights-group-heading" class="t-h2 text-slate-900 flex items-center gap-2">
+          <span>⚖️</span> आपके मुख्य कानूनी अधिकार (DV Act 2005)
+        </h3>
+
+        <!-- Modern Search Input -->
+        <div class="relative w-full sm:w-72">
+          <input type="text" id="faq-search-input" oninput="filterFaqs()" placeholder="अधिकार खोजें (उदा. घर, खर्चा, बच्चे)..." class="w-full pl-10 pr-9 py-2.5 rounded-full text-sm sm:text-base font-medium bg-slate-50 text-slate-900 placeholder-slate-500 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition">
+          <span class="absolute left-3.5 top-3 text-slate-500 text-sm" aria-hidden="true">🔍</span>
+          <button type="button" onclick="clearFaqSearch()" id="faq-search-clear" aria-label="Clear search" class="hidden absolute right-3 top-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 w-6 h-6 rounded-full text-xs font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills + Expand All Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="category-pills-row" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically -->
+        </div>
+        <button type="button" onclick="expandAllFaqs()" id="expand-all-btn" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer shadow-sm transition">
+          📂 सभी सवाल खोलें (Open All)
+        </button>
+      </div>
+
+      <!-- Accordion Cards Container -->
+      <div id="qa-cards-container" class="space-y-3.5">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SAKHI ONE STOP CENTRE (OSC) DIRECTORY ==================== -->
+    <section id="section-osc" class="space-y-4 hidden">
+      <div class="hc-card p-5 sm:p-7 space-y-5">
+        <h3 id="osc-heading" class="t-h2 text-slate-900 flex items-center gap-2">
+          <span>🏥</span> नज़दीकी सखी वन स्टॉप सेंटर (Sakhi One Stop Centre Directory)
+        </h3>
+
+        <p id="osc-intro-text" class="t-body text-slate-800 bg-emerald-50/70 border border-emerald-200 p-4 rounded-2xl">
+          <!-- Populated dynamically -->
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+          <div>
+            <label id="osc-select-label" for="osc-district-select" class="block t-label text-slate-900 mb-2">
+              अपना जिला चुनें (Select District):
+            </label>
+            <select id="osc-district-select" onchange="renderOscDetails()" class="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 hover:bg-white text-slate-900 text-base font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 cursor-pointer transition">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 t-sm text-amber-950 font-semibold flex items-center gap-2.5">
+            <span class="text-xl" aria-hidden="true">✅</span>
+            <span id="osc-free-note">सभी 5 सेवाएं 100% निःशुल्क और गोपनीय हैं (आधार कार्ड अनिवार्य नहीं)।</span>
+          </div>
+        </div>
+
+        <div id="osc-result-box" class="bg-slate-50/80 border border-slate-200 rounded-2xl p-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: INTERACTIVE SAFETY & ACTION PLANNER ==================== -->
+    <section id="section-safety" class="space-y-4 hidden">
+      <div class="hc-card p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="safety-heading" class="t-h2 text-slate-900 flex items-center gap-2">
+            <span>📋</span> गोपनीय सुरक्षा तैयारी एवं दस्तावेज़ चेकलिस्ट
+          </h3>
+          <button type="button" onclick="resetSafetyChecklist()" id="safety-reset-btn" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer transition">
+            🗑️ चेकलिस्ट साफ़ करें
+          </button>
+        </div>
+
+        <p id="safety-intro" class="t-body text-slate-700">
+          <!-- Populated dynamically -->
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="bg-slate-100 border border-slate-200 rounded-full h-3 overflow-hidden">
+          <div id="safety-progress-fill" class="bg-gradient-to-r from-emerald-600 to-teal-500 h-full w-0 transition-all duration-300 rounded-full"></div>
+        </div>
+        <div id="safety-progress-text" class="t-sm text-emerald-800">
+          0 / 6 सुरक्षा बिंदु पूरे किए गए
+        </div>
+
+        <!-- Interactive Checklist Items -->
+        <div id="safety-checklist-container" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- 3-Step Civil Protection Order Process -->
+        <div class="pt-5 border-t border-slate-200">
+          <h4 id="flow-title" class="t-h2 text-slate-900 mb-3">
+            बिना पुलिस FIR के 'सुरक्षा आदेश' (Protection Order) कैसे मिलता है?
+          </h4>
+          <div id="flow-steps-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SURVEY DATA & NFHS-5 VALIDATION ==================== -->
+    <section id="section-data" class="space-y-4 hidden">
+      <div class="hc-card p-5 sm:p-7 space-y-5">
+        <h3 id="data-heading" class="t-h2 text-slate-900 flex items-center gap-2">
+          <span>📈</span> प्रोजेक्ट सत्यापन व सर्वे निष्कर्ष (Practitioner Survey &amp; NFHS-5)
+        </h3>
+
+        <p id="data-intro-text" class="t-body text-slate-700">
+          <!-- Populated dynamically -->
+        </p>
+
+        <div id="data-metrics-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="data-bars-container" class="space-y-4 pt-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="data-conclusion-box" class="bg-emerald-50/70 border border-emerald-200 p-4 rounded-2xl t-body text-slate-800">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="text-center p-6 sm:p-8 border-t border-slate-200 bg-slate-50/70 text-slate-700">
+    <p id="footer-line-1" class="font-bold text-base text-slate-900">
+      सुरक्षा साथी (Suraksha Sathi) — गोपनीय कानूनी अधिकार एवं सहायता पोर्टल
+    </p>
+    <p id="footer-line-2" class="mt-1.5 text-sm font-medium text-slate-600">
+      महिला एवं बाल विकास मंत्रालय दिशा-निर्देश | घरेलू हिंसा से महिलाओं का संरक्षण अधिनियम (2005) पर आधारित
+    </p>
+  </footer>
+
+</div>
+
+<!-- ==================== FLOATING AI ASSISTANT TRIGGER BUTTON ==================== -->
+<button type="button" id="bot-trigger-btn" onclick="toggleChatWindow()" class="fixed bottom-5 right-5 z-[9980] bg-slate-900 hover:bg-slate-800 text-white border border-white/15 font-bold text-sm sm:text-base px-5 py-3.5 rounded-full shadow-[0_18px_40px_rgba(15,23,42,0.28)] flex items-center gap-2.5 cursor-pointer transition transform hover:-translate-y-0.5">
+  <span class="live-dot" aria-hidden="true"></span>
+  <span><span aria-hidden="true">💬</span> <span id="bot-btn-label">साथी AI से पूछें</span></span>
+</button>
+
+<!-- ==================== MODERN VOICE-ENABLED AI CHATBOT ==================== -->
+<div class="chat-drawer" id="chatbot-window" role="dialog" aria-label="Suraksha Sathi AI Assistant">
+  <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-emerald-950 text-white p-4 flex items-center justify-between border-b border-white/10">
+    <div class="flex items-center gap-2.5">
+      <span class="text-2xl" aria-hidden="true">🛡️</span>
+      <div>
+        <div id="chat-header-name" class="text-base font-bold text-white leading-tight">सुरक्षा साथी AI</div>
+        <div id="chat-header-sub" class="text-xs font-medium text-emerald-300">सत्यापित कानूनी सहायक (DV Act 2005)</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="clearChatHistory()" id="chat-clear-btn" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-full font-semibold cursor-pointer transition">
+        🗑️ साफ़ करें
+      </button>
+      <button type="button" id="chat-close-btn" aria-label="Close chat" onclick="toggleChatWindow()" class="bg-white/10 hover:bg-rose-600 text-white rounded-full text-sm font-bold w-8 h-8 flex items-center justify-center cursor-pointer transition">✕</button>
+    </div>
+  </div>
+
+  <!-- Chat Messages Container -->
+  <div class="flex-1 p-4 overflow-y-auto flex flex-col gap-3.5 bg-slate-50" id="chat-messages">
+    <!-- Populated dynamically -->
+  </div>
+
+  <!-- Chat Input Bar with Voice Microphone -->
+  <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+    <button type="button" onclick="startVoiceInput()" id="chat-mic-btn" title="बोलकर पूछें" aria-label="Voice input" class="w-10 h-10 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center text-base shrink-0 cursor-pointer shadow-sm transition">
+      🎙️
+    </button>
+    <input type="text" id="chat-user-input" onkeypress="handleChatEnter(event)" placeholder="सवाल लिखें या माइक दबाकर बोलें..." class="flex-1 bg-slate-100 focus:bg-white text-slate-900 placeholder-slate-500 font-medium border border-slate-200 rounded-full px-4 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition">
+    <button type="button" id="chat-send-btn" aria-label="Send message" onclick="submitUserChat()" class="w-10 h-10 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center text-sm font-bold shrink-0 cursor-pointer shadow-sm transition">
+      ➤
+    </button>
+  </div>
+</div>
+
+<script>
+// ==================== COMPLETE BILINGUAL DATABASE (AAA CONTRAST & CLARITY) ====================
+const translations = {
+  hi: {
+    docCloakTitle: "IMD Weather & Mandi Update — क्षेत्रीय मौसम पोर्टल",
+    fontSizeLabel: "👓 अक्षर का आकार:",
+    fontNormal: "A सामान्य",
+    fontLarge: "A+ बड़ा",
+    fontXLarge: "A++ बहुत बड़ा",
+    heroTitle: "सुरक्षा साथी (Suraksha Sathi)",
+    heroTag: "गोपनीय कानूनी साक्षरता व आश्रय मार्गदर्शक",
+    heroDesc: "विवाहित महिलाओं के लिए घरेलू हिंसा अधिनियम (2005) के तहत कानूनी अधिकार, निःशुल्क आश्रय और वन स्टॉप सेंटर से जुड़ने का सुरक्षित माध्यम।",
+    exitBarText: "सुरक्षित निकास: किसी के आने पर लाल बटन दबाएं",
+    decoyBtnText: "मौसम स्क्रीन (Hide Screen)",
+    exitBtnText: "तुरंत बंद करें (Quick Exit)",
+    toolbarPrivacyBtn: "गोपनीयता सुरक्षा",
+    privacyText: "<strong>100% गोपनीय:</strong> यहाँ कोई नाम, फोन नंबर या चैट सेव नहीं होती। ब्राउज़र टैब का नाम 'मौसम पोर्टल' दिखता है।",
+    privacyLearnLink: "हिस्ट्री कैसे छुपाएं? →",
+    sosTitle: "<span>🚨</span> तत्काल ख़तरे में हैं? (Immediate Crisis)",
+    sosDesc: "24 घंटे निःशुल्क सरकारी सहायता नंबर पर सीधे कॉल करें:",
+    btn181: "📞 181 (महिला हेल्पलाइन)",
+    btn112: "🚨 112 (पुलिस सहायता)",
+    audioBannerTitle: "आवाज़ में सुनें (Voice-First Guide)",
+    audioBannerDesc: "पढ़ने में परेशानी है? किसी भी सवाल के नीचे हरे <strong>'सुनें (▶)'</strong> बटन को दबाएं। आपका फोन आपकी भाषा में अधिकार बोलकर सुनाएगा।",
+    speedLabel: "आवाज़ की गति:",
+    speedSlow: "🐢 0.85x (धीमा व स्पष्ट)",
+    speedNorm: "1x सामान्य",
+    tabRights: "📖 1. कानूनी अधिकार",
+    tabOsc: "🏥 2. सखी केंद्र (OSC)",
+    tabSafety: "📋 3. सुरक्षा व दस्तावेज़",
+    tabData: "📊 4. सर्वे निष्कर्ष",
+    rightsHeading: "<span>⚖️</span> आपके मुख्य कानूनी अधिकार (DV Act 2005)",
+    searchPlaceholder: "अधिकार खोजें (उदा. घर, खर्चा, बच्चे, स्त्रीधन)...",
+    noResultsMsg: "कोई परिणाम नहीं मिला। कृपया अन्य शब्द खोजें या 'सभी अधिकार' चुनें।",
+    expandAllTxt: "📂 सभी सवाल खोलें (Open All)",
+    collapseAllTxt: "📁 सभी बंद करें (Close All)",
+    playBtnLabel: "▶ सुनें (Play)",
+    pauseBtnLabel: "⏸ रोकें (Pause)",
+    resumeBtnLabel: "▶ आगे सुनें (Resume)",
+    stopBtnLabel: "⏹ बंद करें",
+    audioGuideIdleLabel: "🎙️ ऑडियो गाइड",
+    seekTooltip: "आगे-पीछे करने के लिए क्लिक करें",
+    speakingNowLabel: "बोलकर सुनाया जा रहा है...",
+    pausedLabel: "रुका हुआ है (Paused)",
+    speechUnsupportedToast: "इस डिवाइस पर वॉइस सुविधा उपलब्ध नहीं है।",
+    voiceInputUnsupportedToast: "बोलकर लिखने के लिए कृपया Chrome ब्राउज़र का उपयोग करें।",
+    voiceInputErrorToast: "माइक से आवाज़ नहीं मिल सकी। कृपया माइक अनुमति जांचें।",
+    micTitle: "बोलकर पूछें",
+    categories: [
+      { id: "all", label: "सभी अधिकार (8)" },
+      { id: "residence", label: "🏠 घर व आश्रय" },
+      { id: "finance", label: "💰 खर्चा व स्त्रीधन" },
+      { id: "children", label: "👩‍👧 बच्चों की कस्टडी" },
+      { id: "legal", label: "⚖️ मुफ़्त वकील व सुरक्षा" }
+    ],
+    oscHeading: "<span>🏥</span> नज़दीकी सखी वन स्टॉप सेंटर (Sakhi One Stop Centre Directory)",
+    oscIntro: "सखी वन स्टॉप सेंटर (OSC) भारत सरकार द्वारा स्थापित सुरक्षित केंद्र हैं जहाँ एक ही छत के नीचे 5 सुविधाएं बिल्कुल मुफ़्त मिलती हैं: <strong>(1) 5 दिन का तत्काल सुरक्षित आश्रय, (2) डॉक्टर द्वारा इलाज, (3) महिला काउंसलर से परामर्श, (4) मुफ़्त सरकारी वकील (DLSA), और (5) पुलिस सहायता।</strong>",
+    oscSelectLabel: "अपना जिला चुनें (Select District):",
+    oscFreeNote: "सभी 5 सेवाएं 100% निःशुल्क और गोपनीय हैं (आधार कार्ड अनिवार्य नहीं)।",
+    oscAddressLabel: "📍 पता:",
+    oscHelplineLabel: "📞 24/7 हेल्पलाइन:",
+    oscCallNow: "अभी कॉल करें",
+    safetyHeading: "<span>📋</span> गोपनीय सुरक्षा तैयारी एवं दस्तावेज़ चेकलिस्ट",
+    safetyResetBtn: "🗑️ चेकलिस्ट साफ़ करें",
+    safetyIntro: "यदि आप किसी आपात स्थिति या कानूनी कदम की तैयारी कर रही हैं, तो नीचे दिए गए बिंदुओं पर टिक लगाएं। (यह टिक केवल अभी आपकी स्क्रीन पर है—पेज बंद करते ही अपने-आप मिट जाएगा):",
+    safetyProgressSuffix: "सुरक्षा बिंदु पूरे किए गए",
+    safetyItems: [
+      "अपने और बच्चों के आधार कार्ड / जन्म प्रमाण पत्र की फोटो किसी भरोसेमंद रिश्तेदार या आशा दीदी के पास सुरक्षित रखें।",
+      "स्त्रीधन (शादी के गहने, उपहार की रसीदें या शादी की तस्वीरें) का विवरण या फोटो सुरक्षित रखें।",
+      "चोट लगने की स्थिति में सरकारी अस्पताल की मेडिकल पर्ची (MLC/OPD पर्ची) या तारीख याद रखें।",
+      "आपातकाल के लिए 181 (महिला हेल्पलाइन) और नजदीकी सखी वन स्टॉप सेंटर का स्थान जान लें।",
+      "गाँव की आशा कार्यकर्ता (ASHA), आंगनवाड़ी दीदी या प्रोटेक्शन ऑफिसर से गोपनीय संपर्क करें।",
+      "थोड़े आपातकालीन पैसे और ज़रूरी दवाइयां एक छोटे बैग में अलग रखें।"
+    ],
+    flowTitle: "बिना पुलिस FIR के 'सुरक्षा आदेश' (Protection Order) कैसे मिलता है?",
+    flowSteps: [
+      { step: "कदम 1", title: "सखी केंद्र / प्रोटेक्शन ऑफिसर", desc: "नज़दीकी सखी वन स्टॉप सेंटर या प्रोटेक्शन ऑफिसर को अपनी बात बताएं। वे आपकी 'घरेलू घटना रिपोर्ट' (DIR) दर्ज करेंगे।" },
+      { step: "कदम 2", title: "मुफ़्त सरकारी वकील (DLSA)", desc: "जिला विधिक सेवा प्राधिकरण (DLSA) आपको बिना किसी फीस के सरकारी वकील देगा जो मजिस्ट्रेट के पास अर्ज़ी लगाएगा।" },
+      { step: "कदम 3", title: "मजिस्ट्रेट का आदेश", desc: "अदालत आपको घर से न निकालने का आदेश (धारा 17), सुरक्षा आदेश (धारा 18) और मासिक खर्चा (धारा 20) दिलवाएगी।" }
+    ],
+    dataHeading: "<span>📈</span> प्रोजेक्ट सत्यापन व सर्वे निष्कर्ष (Practitioner Survey & NFHS-5)",
+    dataIntro: "यह डिजिटल टूल राष्ट्रीय परिवार स्वास्थ्य सर्वेक्षण (NFHS-5) के आँकड़ों और 15 ज़मीनी कार्यकर्ताओं (ASHA, आंगनवाड़ी व सखी केंद्र काउंसलर) के साक्षात्कार पर आधारित है:",
+    dataMetrics: [
+      { num: "29.3%", lbl: "NFHS-5 के अनुसार वैवाहिक हिंसा का सामना करने वाली महिलाएं" },
+      { num: "~14%", lbl: "औपचारिक रूप से मदद मांगने वाली पीड़ित महिलाओं का प्रतिशत" },
+      { num: "46.7%", lbl: "साझा फोन और परिवार के डर को मुख्य बाधा बताया (7/15 कार्यकर्ता)" },
+      { num: "100%", lbl: "त्वरित निकास (Quick Exit) और ऑडियो गाइड को आवश्यक माना" }
+    ],
+    dataBars: [
+      { label: "कानूनी अधिकारों (धारा 17 निवास अधिकार) की जानकारी का अभाव", pct: 80 },
+      { label: "फोन चेक होने / पति द्वारा ब्राउज़र देखने का डर", pct: 73 },
+      { label: "पढ़ने की तुलना में ऑडियो (आवाज़ में सुनने) को प्राथमिकता", pct: 93 }
+    ],
+    dataConclusion: "<strong>प्रोजेक्ट डिज़ाइन निष्कर्ष:</strong> ग्रामीण और अर्ध-शहरी परिवारों में साझा फोन (Shared Smartphone) होने के कारण कोई ऐप डाउनलोड करना जोखिम भरा है। इसलिए यह 'जीरो-लॉगिन' वेब पोर्टल बनाया गया है जो स्वतः मौसम पोर्टल का नाम ले लेता है और 1-टैप में स्क्रीन बदल देता है।",
+    footerLine1: "सुरक्षा साथी (Suraksha Sathi) — गोपनीय कानूनी अधिकार एवं सहायता पोर्टल",
+    footerLine2: "महिला एवं बाल विकास मंत्रालय दिशा-निर्देश | घरेलू हिंसा से महिलाओं का संरक्षण अधिनियम (2005) पर आधारित",
+    botBtnLabel: "साथी AI से पूछें",
+    chatHeaderName: "सुरक्षा साथी AI",
+    chatHeaderSub: "सत्यापित कानूनी सहायक (DV Act 2005)",
+    chatClearBtn: "🗑️ साफ़ करें",
+    chatPlaceholder: "सवाल लिखें या माइक (🎙️) दबाकर बोलें...",
+    botWelcome: "नमस्ते बहन! मैं आपकी सुरक्षा और अधिकारों के लिए एक निजी साथी हूँ। यहाँ आपकी कोई भी बात सेव नहीं होती। नीचे दिए गए किसी भी सवाल को छूएं या अपना सवाल पूछें:",
+    listenReplyBtn: "🔊 उत्तर सुनें",
+    privModalTitle: "ब्राउज़र हिस्ट्री और गोपनीयता सुरक्षा कैसे काम करती है?",
+    privModalTestBtn: "⛅ मौसम स्क्रीन टेस्ट करें",
+    privModalCloseBtn: "समझ गई (Got It)",
+    privModalHtml: `
+      <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-slate-900">
+        <strong>1. वेबसाइट पर जीरो रिकॉर्ड (0% Data Stored):</strong> यह पोर्टल आपका नाम, फोन नंबर, लोकेशन या चैट कहीं भी सेव नहीं करता। पेज बंद करते ही सब कुछ मिट जाता है।
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900">
+        <strong>2. टैब का नाम छलावरण (Automatic Tab Cloaking):</strong> आपके ब्राउज़र टैब का शीर्षक (Title) हमेशा <em>"IMD Weather & Mandi Update"</em> रहता है। इसलिए हिस्ट्री में "सुरक्षा साथी" कभी लिखा नहीं आता।
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900">
+        <strong>3. 'बैक बटन' सुरक्षा (Session Replacement):</strong> जब आप ऊपर लाल <strong>'तुरंत बंद करें'</strong> बटन दबाती हैं, तो यह वर्तमान पेज को गूगल मौसम (Google Weather) से बदल देता है, जिससे फोन का 'Back' बटन दबाने पर भी यह पेज वापस नहीं खुलता।
+      </div>
+      <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-900">
+        <strong>💡 अतिरिक्त सुरक्षा टिप (Incognito Mode):</strong> यदि पति फोन की पुरानी हिस्ट्री (Chrome History) चेक करता है, तो Chrome में ऊपर तीन बिंदुओं <strong>(⋮)</strong> पर क्लिक करके <strong>'New Incognito Tab' (गुप्त टैब)</strong> में इस लिंक को खोलें।
+      </div>
+    `,
+    decoy: {
+      title: "भारतीय मौसम एवं मंडी भाव (IMD Weather & Mandi)",
+      subtitle: "दैनिक कृषि और क्षेत्रीय तापमान सूचना केंद्र",
+      returnTop: "29°C | ↻ वापस जाएं",
+      returnBottom: "वापस जाएं (Return)",
+      mandiHeading: "🌾 आज के प्रमुख मंडी व सब्ज़ी भाव (Daily Rates - ₹/Quintal)",
+      tipHtml: "💡 <strong>घरेलू टिप:</strong> हरी सब्जियों को ताज़ा रखने के लिए सूती कपड़े में लपेटकर रखें।",
+      cities: [
+        { name: "मुंबई / ठाणे", temp: "☀️ 31°C", cond: "साफ मौसम (Clear)", color: "text-emerald-800" },
+        { name: "पुणे / नाशिक", temp: "⛅ 28°C", cond: "हल्के बादल (Cloudy)", color: "text-sky-900" },
+        { name: "नागपूर / विदर्भ", temp: "☀️ 33°C", cond: "धूप (Sunny)", color: "text-amber-900" },
+        { name: "छत्रपती संभाजीनगर", temp: "🌤️ 30°C", cond: "सामान्य (Normal)", color: "text-emerald-800" }
+      ],
+      rates: [
+        { item: "गेहूँ (Wheat - Lokwan)", price: "₹2,650 / क्विंटल" },
+        { item: "प्याज़ (Onion - Lasalgaon)", price: "₹1,840 / क्विंटल" },
+        { item: "टमाटर (Tomato Retail)", price: "₹30 / किलो" },
+        { item: "सोयाबीन (Soybean Yellow)", price: "₹4,520 / क्विंटल" },
+        { item: "तूर दाल (Tur / Arhar)", price: "₹9,400 / क्विंटल" }
+      ]
+    },
+    chips: [
+      { faqId: 1, text: "🏠 क्या ससुराल वाले घर से निकाल सकते हैं?" },
+      { faqId: 3, text: "💰 मासिक खर्चा और भरण-पोषण अधिकार" },
+      { faqId: 6, text: "🏥 नज़दीकी सखी वन स्टॉप सेंटर क्या है?" },
+      { faqId: 8, text: "🔒 पति फोन चेक करता है, कैसे छुपाएं?" }
+    ],
+    botEmergencyHtml: "🚨 <strong>आपातकालीन सहायता:</strong> यदि आप अभी शारीरिक खतरे में हैं, तो तुरंत <a href='tel:181' class='underline font-extrabold text-red-700'>181 (महिला हेल्पलाइन)</a> या <a href='tel:112' class='underline font-extrabold text-red-700'>112 (पुलिस सहायता)</a> पर कॉल करें। किसी के आने पर ऊपर लाल 'तुरंत बंद करें' बटन दबाएं।",
+    botFallbackHtml: "घरेलू हिंसा अधिनियम (2005) के तहत आपको <strong>साझे घर में रहने का अधिकार (धारा 17)</strong>, <strong>मासिक खर्चा (धारा 20)</strong>, <strong>बच्चों की कस्टडी (धारा 21)</strong>, <strong>स्त्रीधन वापसी</strong> और <strong>मुफ़्त सरकारी वकील (DLSA)</strong> का पूरा अधिकार है। आप ऊपर दिए गए किसी भी विषय पर क्लिक कर सकती हैं या 181 पर निःशुल्क परामर्श ले सकती हैं।",
+    faqs: [
+      {
+        id: 1,
+        cat: "residence",
+        section: "धारा 17 — साझे घर में रहने का अधिकार",
+        q: "क्या ससुराल वाले या पति मुझे घर से बाहर निकाल सकते हैं?",
+        a: "<strong>बिल्कुल नहीं।</strong> घरेलू हिंसा कानून (धारा 17) के तहत आपको ससुराल के साझे घर में रहने का पूर्ण कानूनी अधिकार (Right to Reside) है। मकान चाहे पति के नाम पर हो, सास-ससुर के नाम पर हो या किराए का हो—अदालत के वैध आदेश के बिना कोई भी आपको बाहर नहीं निकाल सकता।",
+        durationSec: 22,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 2,
+        cat: "legal",
+        section: "दीवानी राहत (Civil Relief - धारा 18)",
+        q: "क्या बिना पुलिस केस (FIR) किए मुझे सुरक्षा और मदद मिल सकती है?",
+        a: "<strong>हाँ, निश्चित रूप से।</strong> घरेलू हिंसा कानून (DV Act 2005) मुख्य रूप से एक दीवानी (Civil) सुरक्षा कानून है। आपको किसी को सीधे जेल भेजने या थाने में क्रिमिनल FIR दर्ज कराने की ज़रूरत नहीं है। आप सीधे मजिस्ट्रेट से 'सुरक्षा आदेश' (Protection Order) और मासिक खर्चा ले सकती हैं।",
+        durationSec: 24,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 3,
+        cat: "finance",
+        section: "धारा 20 — आर्थिक सहायता एवं भरण-पोषण",
+        q: "मेरे पास एक भी रुपया नहीं है। क्या मुझे और बच्चों को खर्चा मिलेगा?",
+        a: "<strong>हाँ।</strong> अदालत आपके पति को आपके और आपके बच्चों के रोज़मर्रा के खाने-पीने, कपड़े, दवाइयों और स्कूल की फीस के लिए हर महीने निश्चित भरण-पोषण (Maintenance) राशि देने का आदेश दे सकती है। इलाज के खर्च की भरपाई भी पति को करनी होती है।",
+        durationSec: 23,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 4,
+        cat: "children",
+        section: "धारा 21 — बच्चों की अभिरक्षा (Custody)",
+        q: "क्या अलग होने पर पति मेरे बच्चे मुझसे छीन सकता है?",
+        a: "<strong>नहीं।</strong> अदालत बच्चों की सुरक्षा और कल्याण को सबसे ऊपर रखती है। धारा 21 के तहत जब तक मामला चलता है, अदालत बच्चों की अंतरिम कस्टडी (Temporary Custody) माँ को ही देती है ताकि बच्चे अपनी माँ के साथ सुरक्षित रहें।",
+        durationSec: 20,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 5,
+        cat: "finance",
+        section: "धारा 18(ii) — स्त्रीधन पर पूर्ण मालिकाना हक",
+        q: "क्या मेरा स्त्रीधन (गहने, कपड़े, मायके से मिले उपहार) वापस मिल सकता है?",
+        a: "<strong>हाँ, स्त्रीधन केवल आपका है।</strong> शादी में मिले सोने-चांदी के गहने, मायके के उपहार और सामान पर सिर्फ आपका कानूनी हक है। ससुराल वाले इसे रख नहीं सकते। अदालत प्रोटेक्शन ऑफिसर के माध्यम से आपका पूरा स्त्रीधन वापस दिलाने का आदेश देती है।",
+        durationSec: 22,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 6,
+        cat: "residence",
+        section: "सखी वन स्टॉप सेंटर (OSC) सेवाएं",
+        q: "'वन स्टॉप सेंटर' (सखी केंद्र) क्या है और मुझे वहाँ क्या मदद मिलेगी?",
+        a: "वन स्टॉप सेंटर सरकार का एक सुरक्षित केंद्र है जहाँ एक ही छत के नीचे 5 जरूरी सुविधाएं <strong>बिल्कुल मुफ़्त और गोपनीय</strong> मिलती हैं: 24 घंटे रहने की सुरक्षित जगह, डॉक्टर द्वारा इलाज, महिला काउंसलर से बातचीत, सरकारी मुफ़्त वकील और पुलिस सहायता।",
+        durationSec: 24,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 7,
+        cat: "legal",
+        section: "मुफ़्त कानूनी सहायता (DLSA - धारा 12)",
+        q: "अगर मेरे पास वकील की फीस देने के पैसे नहीं हैं तो क्या करूँ?",
+        a: "आपको एक भी रुपया खर्च करने की ज़रूरत नहीं है। जिला विधिक सेवा प्राधिकरण (DLSA) के माध्यम से हर पीड़ित महिला को सरकार की तरफ से <strong>मुफ़्त सरकारी वकील (Legal Aid Advocate)</strong> मिलता है, जो आपके लिए अदालत में अर्ज़ी लगाता है।",
+        durationSec: 20,
+        speechLang: "hi-IN"
+      },
+      {
+        id: 8,
+        cat: "legal",
+        section: "डिजिटल गोपनीयता एवं सुरक्षा प्रोटोकॉल",
+        q: "पति मेरा फोन चेक करता है। मैं छिपकर जानकारी कैसे लूँ?",
+        a: "यह वेबसाइट आपके फोन में कोई डेटा सेव नहीं करती और इसका टैब नाम 'मौसम पोर्टल' दिखता है। किसी के आते ही ऊपर लाल <strong>'तुरंत बंद करें'</strong> या पीला <strong>'मौसम स्क्रीन'</strong> बटन दबाएं—स्क्रीन तुरंत मौसम व मंडी भाव में बदल जाएगी।",
+        durationSec: 22,
+        speechLang: "hi-IN"
+      }
+    ]
+  },
+
+  en: {
+    docCloakTitle: "IMD Weather & Mandi Update — Regional Forecast Portal",
+    fontSizeLabel: "👓 Text Size:",
+    fontNormal: "A Normal",
+    fontLarge: "A+ Large",
+    fontXLarge: "A++ Extra Large",
+    heroTitle: "Suraksha Sathi (Safety Companion)",
+    heroTag: "Discreet Legal Literacy & Shelter Guide",
+    heroDesc: "A safe, high-contrast guide for married women explaining legal rights under the Protection of Women from Domestic Violence Act (2005) and One Stop Centres.",
+    exitBarText: "Quick Exit: Tap the Red Button if someone approaches",
+    decoyBtnText: "Weather Decoy (Hide Screen)",
+    exitBtnText: "Quick Exit (Weather)",
+    toolbarPrivacyBtn: "Privacy Shield",
+    privacyText: "<strong>100% Confidential:</strong> Zero personal data or chat logs stored. Browser tab title automatically disguises as a Weather Portal.",
+    privacyLearnLink: "How History Shield works →",
+    sosTitle: "<span>🚨</span> In Immediate Danger? (Emergency)",
+    sosDesc: "Call toll-free 24/7 government helplines directly:",
+    btn181: "📞 181 (Women Helpline)",
+    btn112: "🚨 112 (Police Assistance)",
+    audioBannerTitle: "Voice-First Navigation",
+    audioBannerDesc: "Prefer listening? Tap the green <strong>'Listen (▶)'</strong> button under any question card to hear your rights read aloud clearly.",
+    speedLabel: "Voice Speed:",
+    speedSlow: "🐢 0.85x (Slow & Clear)",
+    speedNorm: "1x Normal",
+    tabRights: "📖 1. Legal Rights",
+    tabOsc: "🏥 2. Sakhi Centres (OSC)",
+    tabSafety: "📋 3. Safety & Documents",
+    tabData: "📊 4. Survey Data",
+    rightsHeading: "<span>⚖️</span> Core Legal Protections (DV Act 2005)",
+    searchPlaceholder: "Search rights (e.g., home, money, custody, jewelry)...",
+    noResultsMsg: "No matching results found. Please try another keyword or select 'All Rights'.",
+    expandAllTxt: "📂 Open All Questions",
+    collapseAllTxt: "📁 Close All Questions",
+    playBtnLabel: "▶ Listen (Play)",
+    pauseBtnLabel: "⏸ Pause",
+    resumeBtnLabel: "▶ Resume",
+    stopBtnLabel: "⏹ Stop",
+    audioGuideIdleLabel: "🎙️ Audio Guide",
+    seekTooltip: "Click to seek",
+    speakingNowLabel: "Reading aloud now...",
+    pausedLabel: "Paused",
+    speechUnsupportedToast: "Voice playback is not supported on this browser.",
+    voiceInputUnsupportedToast: "Please use Chrome browser for voice-to-text input.",
+    voiceInputErrorToast: "Could not hear voice input. Please check microphone permissions.",
+    micTitle: "Speak your question",
+    categories: [
+      { id: "all", label: "All Rights (8)" },
+      { id: "residence", label: "🏠 Home & Shelter" },
+      { id: "finance", label: "💰 Maintenance & Stridhan" },
+      { id: "children", label: "👩‍👧 Child Custody" },
+      { id: "legal", label: "⚖️ Free Lawyer & Protection" }
+    ],
+    oscHeading: "<span>🏥</span> Verified Sakhi One Stop Centres (OSC Directory)",
+    oscIntro: "Sakhi One Stop Centres (OSC) are government sanctuaries providing 5 essential services under one roof <strong>100% free and confidentially</strong>: <strong>(1) 5-Day Emergency Shelter, (2) Medical Care, (3) Trauma Counselling, (4) Free Legal Aid Advocate (DLSA), and (5) Police Facilitation.</strong>",
+    oscSelectLabel: "Select Your District (Maharashtra):",
+    oscFreeNote: "All 5 services are 100% free & confidential (No Aadhaar required in emergency).",
+    oscAddressLabel: "📍 Address:",
+    oscHelplineLabel: "📞 24/7 Helpline:",
+    oscCallNow: "Call Now",
+    safetyHeading: "<span>📋</span> Confidential Safety Readiness & Document Checklist",
+    safetyResetBtn: "🗑️ Clear Checklist",
+    safetyIntro: "If you are preparing for an emergency or legal action, review these steps. (Checkmarks exist only in temporary memory and wipe automatically when you close or exit):",
+    safetyProgressSuffix: "safety steps reviewed",
+    safetyItems: [
+      "Keep photos/copies of your & your children's Aadhaar cards / birth certificates with a trusted relative or ASHA worker.",
+      "Keep a list or photos of your Stridhan (wedding jewelry, gift receipts, wedding photos).",
+      "Preserve any hospital medical slips (MLC / OPD records) or note dates of injuries.",
+      "Memorize 181 (Women Helpline) and know the location of your district's Sakhi One Stop Centre.",
+      "Privately speak with your local ASHA worker, Anganwadi worker, or district Protection Officer.",
+      "Keep a small emergency pouch with essential medicines and emergency cash."
+    ],
+    flowTitle: "How to Get a Civil 'Protection Order' Without Filing a Police FIR?",
+    flowSteps: [
+      { step: "Step 1", title: "Sakhi OSC / Protection Officer", desc: "Visit a Sakhi Centre or Protection Officer. They will record your Domestic Incident Report (DIR) confidentially." },
+      { step: "Step 2", title: "Free Legal Aid (DLSA)", desc: "The District Legal Services Authority (DLSA) assigns a free government lawyer to file your application before the Magistrate." },
+      { step: "Step 3", title: "Magistrate Court Order", desc: "The court issues a Right to Reside order (Sec 17), Protection Order (Sec 18), and Monthly Maintenance (Sec 20)." }
+    ],
+    dataHeading: "<span>📈</span> Project Validation & Survey Findings (Practitioner Survey & NFHS-5)",
+    dataIntro: "This platform is grounded in National Family Health Survey (NFHS-5) data and field interviews conducted with 15 frontline practitioners (ASHA workers, Anganwadi workers, and Sakhi OSC counsellors):",
+    dataMetrics: [
+      { num: "29.3%", lbl: "Married women facing spousal violence (NFHS-5 India)" },
+      { num: "~14%", lbl: "Survivors who formally seek institutional help" },
+      { num: "46.7%", lbl: "Cited shared phones & family surveillance as top barrier (7/15)" },
+      { num: "100%", lbl: "Endorsed Quick-Exit camouflage & Voice-First navigation" }
+    ],
+    dataBars: [
+      { label: "Unaware of Section 17 Right to Reside in shared home", pct: 80 },
+      { label: "Fear of husband checking phone / browser history", pct: 73 },
+      { label: "Prefer Audio Voiceover over reading dense legal text", pct: 93 }
+    ],
+    dataConclusion: "<strong>Architectural Takeaway:</strong> Because smartphones are frequently shared in households, installing a native app creates severe risk. A zero-login web app with automatic Weather Tab Cloaking and <code>location.replace()</code> panic exit provides true deniability.",
+    footerLine1: "Suraksha Sathi — Confidential Legal Literacy & Shelter Companion",
+    footerLine2: "Aligned with Ministry of Women & Child Development Guidelines | Protection of Women from Domestic Violence Act (2005)",
+    botBtnLabel: "Ask Sathi AI",
+    chatHeaderName: "Suraksha Sathi AI",
+    chatHeaderSub: "Verified Legal Assistant (DV Act 2005)",
+    chatClearBtn: "🗑️ Clear",
+    chatPlaceholder: "Type a question or tap Mic (🎙️) to speak...",
+    botWelcome: "Hello sister! I am your private legal rights companion. Zero personal data or chat logs are saved here. Tap a topic below or ask your question:",
+    listenReplyBtn: "🔊 Listen",
+    privModalTitle: "How Our Browser History & Privacy Shield Works",
+    privModalTestBtn: "⛅ Test Weather Decoy Screen",
+    privModalCloseBtn: "Got It",
+    privModalHtml: `
+      <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-slate-900">
+        <strong>1. Zero Server or Local Storage (0% Data Stored):</strong> This application stores zero cookies, zero localStorage, and zero database logs. Everything wipes the moment you leave.
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900">
+        <strong>2. Automatic Tab & History Title Cloaking:</strong> The browser tab title is permanently disguised as <em>"IMD Weather & Mandi Update"</em> so "Suraksha Sathi" or "Domestic Violence" never appears in your browser tab or title log.
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900">
+        <strong>3. Back-Button History Replacement (location.replace):</strong> Clicking the red <strong>Quick Exit</strong> button overwrites the active session entry with a Google Weather search so pressing the phone's Back button cannot return here.
+      </div>
+      <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-slate-900">
+        <strong>💡 Extra Protection for Shared Phones (Incognito):</strong> To prevent any URL entry in Chrome's <code>Ctrl+H</code> history list, tap the three dots <strong>(⋮)</strong> in Chrome and select <strong>New Incognito Tab</strong>.
+      </div>
+    `,
+    decoy: {
+      title: "IMD Weather & Mandi Update — Daily Bulletin",
+      subtitle: "Regional Agriculture & Temperature Information Desk",
+      returnTop: "29°C | ↻ Return",
+      returnBottom: "Return to Portal",
+      mandiHeading: "🌾 Today's Major Mandi & Vegetable Rates (₹ / Quintal)",
+      tipHtml: "💡 <strong>Household Tip:</strong> Wrap leafy greens in a clean cotton cloth to keep them fresh longer.",
+      cities: [
+        { name: "Mumbai / Thane", temp: "☀️ 31°C", cond: "Clear Sky", color: "text-emerald-800" },
+        { name: "Pune / Nashik", temp: "⛅ 28°C", cond: "Partly Cloudy", color: "text-sky-900" },
+        { name: "Nagpur / Vidarbha", temp: "☀️ 33°C", cond: "Sunny", color: "text-amber-900" },
+        { name: "Chh. Sambhajinagar", temp: "🌤️ 30°C", cond: "Normal", color: "text-emerald-800" }
+      ],
+      rates: [
+        { item: "Wheat (Lokwan)", price: "₹2,650 / Quintal" },
+        { item: "Onion (Lasalgaon)", price: "₹1,840 / Quintal" },
+        { item: "Tomato (Retail)", price: "₹30 / Kg" },
+        { item: "Soybean (Yellow)", price: "₹4,520 / Quintal" },
+        { item: "Tur / Arhar Dal", price: "₹9,400 / Quintal" }
+      ]
+    },
+    chips: [
+      { faqId: 1, text: "🏠 Can in-laws legally throw me out?" },
+      { faqId: 3, text: "💰 Monthly money & maintenance rights" },
+      { faqId: 6, text: "🏥 What is a Sakhi One Stop Centre?" },
+      { faqId: 8, text: "🔒 Husband checks my phone—how to stay safe?" }
+    ],
+    botEmergencyHtml: "🚨 <strong>Immediate Crisis Alert:</strong> If you are in physical danger right now, please call <a href='tel:181' class='underline font-extrabold text-red-700'>181 (Women Helpline)</a> or <a href='tel:112' class='underline font-extrabold text-red-700'>112 (Police Assistance)</a> immediately. Tap the red Quick Exit button at the top if someone approaches.",
+    botFallbackHtml: "Under the Protection of Women from Domestic Violence Act (2005), you have an absolute <strong>Right to Reside in the shared home (Section 17)</strong>, <strong>Monthly Maintenance (Section 20)</strong>, <strong>Temporary Child Custody (Section 21)</strong>, <strong>Stridhan recovery</strong>, and a <strong>Free Government Lawyer (DLSA)</strong>. Tap any card or call 181 toll-free.",
+    faqs: [
+      {
+        id: 1,
+        cat: "residence",
+        section: "DV Act Section 17 — Right to Reside",
+        q: "Can my husband or in-laws legally throw me out of my home?",
+        a: "<strong>Absolutely not.</strong> Under Section 17 of the Act, you have an absolute legal 'Right to Reside' in the shared household. Even if the house is owned by your husband or in-laws, or is rented, nobody can legally evict you without a valid court order.",
+        durationSec: 18,
+        speechLang: "en-IN"
+      },
+      {
+        id: 2,
+        cat: "legal",
+        section: "Civil Protection & Relief (Section 18)",
+        q: "Do I have to file a criminal police FIR to receive protection?",
+        a: "<strong>No.</strong> The Domestic Violence Act (2005) is primarily a civil law designed to protect you immediately. You do not need to file a criminal police FIR or send anyone to jail to obtain a court Protection Order, safe shelter, or monthly maintenance.",
+        durationSec: 19,
+        speechLang: "en-IN"
+      },
+      {
+        id: 3,
+        cat: "finance",
+        section: "Section 20 — Monetary Relief & Maintenance",
+        q: "I have no personal income. Can I get money for food and children?",
+        a: "<strong>Yes.</strong> Under Section 20, the Magistrate can order your husband to pay monthly maintenance covering food, clothes, medical treatment, household expenses, and your children's school fees.",
+        durationSec: 17,
+        speechLang: "en-IN"
+      },
+      {
+        id: 4,
+        cat: "children",
+        section: "Section 21 — Temporary Custody of Children",
+        q: "Will my husband take away my children if I separate?",
+        a: "<strong>No.</strong> Under Section 21, the court prioritizes the safety and welfare of children and routinely grants temporary custody to the mother during proceedings while restricting abusive visits.",
+        durationSec: 16,
+        speechLang: "en-IN"
+      },
+      {
+        id: 5,
+        cat: "finance",
+        section: "Section 18(ii) — Stridhan Sole Ownership",
+        q: "Can I get back my Stridhan (gold jewelry, wedding gifts)?",
+        a: "<strong>Yes, Stridhan belongs solely to you.</strong> All jewelry, gifts, and personal belongings given to you before, during, or after marriage are legally yours. The court can direct the Protection Officer to recover your Stridhan.",
+        durationSec: 17,
+        speechLang: "en-IN"
+      },
+      {
+        id: 6,
+        cat: "residence",
+        section: "One Stop Centre (OSC) Integrated Care",
+        q: "What is a One Stop Centre (Sakhi Centre) and what is offered?",
+        a: "An OSC is a government sanctuary providing 5 essential services under one roof <strong>100% free and confidentially</strong>: 24/7 emergency shelter, medical care, psychological counselling, a free DLSA lawyer, and police facilitation.",
+        durationSec: 19,
+        speechLang: "en-IN"
+      },
+      {
+        id: 7,
+        cat: "legal",
+        section: "Free Legal Aid (DLSA - Section 12)",
+        q: "How can I get a lawyer if I cannot afford legal fees?",
+        a: "You do not have to pay a single rupee. Every woman is legally entitled to a <strong>free government-appointed advocate</strong> through the District Legal Services Authority (DLSA).",
+        durationSec: 15,
+        speechLang: "en-IN"
+      },
+      {
+        id: 8,
+        cat: "legal",
+        section: "Shared Phone Safety Protocol",
+        q: "My husband checks my phone. How do I use this without danger?",
+        a: "This portal stores zero history and disguises its tab title as a Weather Portal. Tap the red <strong>'Quick Exit'</strong> or yellow <strong>'Weather Decoy'</strong> button at the top to immediately switch to a harmless weather & commodity page.",
+        durationSec: 18,
+        speechLang: "en-IN"
+      }
+    ]
+  }
+};
+
+// ==================== BILINGUAL ONE STOP CENTRE (OSC) DIRECTORY ====================
+const oscDirectory = {
+  thane: {
+    label: { hi: "ठाणे (Thane)", en: "Thane (Maharashtra)" },
+    name: {
+      hi: "सखी वन स्टॉप सेंटर, सिविल अस्पताल परिसर, ठाणे",
+      en: "Sakhi One Stop Centre, District Civil Hospital Thane"
+    },
+    address: {
+      hi: "सिविल अस्पताल परिसर, टेंभी नाका, ठाणे पश्चिम, महाराष्ट्र 400601",
+      en: "Civil Hospital Premises, Tembhi Naka, Thane West, Maharashtra 400601"
+    },
+    helpline: "022-25471810",
+    services: {
+      hi: ["24/7 सुरक्षित आश्रय", "निःशुल्क मेडिकल जांच", "महिला काउंसलर", "DLSA मुफ़्त वकील", "पुलिस सहायता डेस्क"],
+      en: ["24/7 Safe Shelter", "Free Medical Exam", "Trauma Counselling", "DLSA Free Lawyer", "Police Facilitation"]
+    }
+  },
+  pune: {
+    label: { hi: "पुणे (Pune)", en: "Pune (Maharashtra)" },
+    name: {
+      hi: "सखी वन स्टॉप सेंटर, औंध जिला अस्पताल, पुणे",
+      en: "Sakhi One Stop Centre, Aundh District Hospital Pune"
+    },
+    address: {
+      hi: "सांगवी फाटा के पास, औंध जिला अस्पताल परिसर, पुणे 411027",
+      en: "Near Sangvi Phata, Aundh District Hospital Campus, Pune 411027"
+    },
+    helpline: "020-25881811",
+    services: {
+      hi: ["5-दिन आपातकालीन आश्रय", "मानसिक परामर्श", "प्रोटेक्शन ऑफिसर सहायता", "मुफ़्त कानूनी सेवा", "चिकित्सा उपचार"],
+      en: ["5-Day Emergency Shelter", "Psychological Counselling", "Protection Officer", "Free Legal Aid", "Medical Care"]
+    }
+  },
+  mumbai_sub: {
+    label: { hi: "मुंबई उपनगर (Mumbai Suburban)", en: "Mumbai Suburban (Bandra)" },
+    name: {
+      hi: "सखी वन स्टॉप सेंटर, के.बी. भाभा अस्पताल, बांद्रा",
+      en: "Sakhi One Stop Centre, K.B. Bhabha Hospital Bandra"
+    },
+    address: {
+      hi: "वाटरफील्ड रोड, बांद्रा पश्चिम, मुंबई, महाराष्ट्र 400050",
+      en: "Waterfield Road, Bandra West, Mumbai, Maharashtra 400050"
+    },
+    helpline: "022-26422775",
+    services: {
+      hi: ["तत्काल संकट आश्रय", "महिला पुलिस कक्ष", "चिकित्सा उपचार", "मुफ़्त सरकारी वकील (DLSA)"],
+      en: ["Immediate Crisis Shelter", "Dedicated Women Police Cell", "Medical Care", "Free Legal Aid Advocate"]
+    }
+  },
+  nashik: {
+    label: { hi: "नाशिक (Nashik)", en: "Nashik (Maharashtra)" },
+    name: {
+      hi: "सखी वन स्टॉप सेंटर, जिला सिविल अस्पताल, नाशिक",
+      en: "Sakhi One Stop Centre, District Civil Hospital Nashik"
+    },
+    address: {
+      hi: "त्र्यंबक रोड, सीबीएस (CBS) के पास, नाशिक, महाराष्ट्र 422002",
+      en: "Trimbak Road, Near CBS, Nashik, Maharashtra 422002"
+    },
+    helpline: "0253-2578181",
+    services: {
+      hi: ["अस्थायी आश्रय", "मुफ़्त कानूनी सहायता (DLSA)", "मेडिकल सहायता", "आशा कार्यकर्ता रेफरल डेस्क"],
+      en: ["Temporary Shelter", "Free Legal Aid (DLSA)", "Medical Aid", "ASHA Referral Desk"]
+    }
+  },
+  nagpur: {
+    label: { hi: "नागपूर (Nagpur)", en: "Nagpur (Maharashtra)" },
+    name: {
+      hi: "सखी वन स्टॉप सेंटर, शासकीय मेडिकल कॉलेज (GMC), नागपूर",
+      en: "Sakhi One Stop Centre, Govt Medical College (GMC) Nagpur"
+    },
+    address: {
+      hi: "हनुमान नगर, मेडिकल स्क्वायर, नागपूर, महाराष्ट्र 440003",
+      en: "Hanuman Nagar, Medical Square, Nagpur, Maharashtra 440003"
+    },
+    helpline: "0712-2748181",
+    services: {
+      hi: ["आपातकालीन आश्रय", "परिवार परामर्श", "DIR दर्ज करने में सहायता", "पुलिस सहायता डेस्क"],
+      en: ["Emergency Shelter", "Family Counselling", "DIR Filing Assistance", "Police Desk"]
+    }
+  }
+};
+
+// ==================== APPLICATION STATE & REAL-TIME AUDIO ENGINE ====================
+let currentLang = 'hi';
+let currentCategory = 'all';
+let speechSpeed = 0.85;
+let allExpanded = false;
+let checkedSafetyIndices = new Set();
+let lastEscTime = 0;
+let toastTimerId = null;
+let activeRecognition = null;
+
+// Real-Time Second-by-Second Audio Tracker State
+let audioState = {
+  activeFaqId: null,
+  isPlaying: false,
+  isPaused: false,
+  elapsedSec: 0,
+  totalSec: 20,
+  timerId: null,
+  utterance: null,
+  sessionId: 0
+};
+
+function stripHtmlTags(htmlStr) {
+  return String(htmlStr || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function formatSeconds(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+}
+
+function getAdjustedDuration(baseSec) {
+  return Math.max(5, Math.round(baseSec / speechSpeed));
+}
+
+// ==================== FONT SIZE ACCESSIBILITY (A / A+ / A++) ====================
+function setFontScale(mode) {
+  document.body.classList.remove('font-normal', 'font-large', 'font-xlarge');
+  document.body.classList.add('font-' + mode);
+
+  const sizeMap = {
+    normal: 'text-xs',
+    large: 'text-sm',
+    xlarge: 'text-base'
+  };
+
+  Object.keys(sizeMap).forEach(m => {
+    const btn = document.getElementById('btn-font-' + m);
+    if (!btn) return;
+    if (m === mode) {
+      btn.className = `bg-emerald-400 text-slate-950 font-bold px-2.5 py-1 rounded-full ${sizeMap[m]} cursor-pointer shadow-sm transition`;
+    } else {
+      btn.className = `bg-white/10 hover:bg-white/20 text-slate-100 font-bold px-2.5 py-1 rounded-full ${sizeMap[m]} cursor-pointer transition`;
+    }
+  });
+}
+
+// ==================== TOAST HELPER ====================
+function showToast(msg) {
+  const toast = document.getElementById('app-toast');
+  const text = document.getElementById('app-toast-text');
+  if (toastTimerId) {
+    clearTimeout(toastTimerId);
+    toastTimerId = null;
+  }
+  text.textContent = msg;
+  toast.classList.remove('hidden');
+  toast.classList.add('flex');
+  toastTimerId = setTimeout(() => {
+    toast.classList.add('hidden');
+    toast.classList.remove('flex');
+    toastTimerId = null;
+  }, 3200);
+}
+
+// ==================== DECOY SCREEN RENDERER ====================
+function renderDecoyScreen() {
+  const d = translations[currentLang].decoy;
+  document.getElementById('decoy-title').textContent = d.title;
+  document.getElementById('decoy-subtitle').textContent = d.subtitle;
+  document.getElementById('decoy-return-top-btn').textContent = d.returnTop;
+  document.getElementById('decoy-return-bottom-btn').textContent = d.returnBottom;
+  document.getElementById('decoy-mandi-heading').textContent = d.mandiHeading;
+  document.getElementById('decoy-tip-text').innerHTML = d.tipHtml;
+
+  const grid = document.getElementById('decoy-weather-grid');
+  grid.innerHTML = d.cities.map(c => `
+    <div class="bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-sm">
+      <div class="text-sm font-bold text-slate-700">${c.name}</div>
+      <div class="text-2xl font-extrabold text-slate-950 my-1">${c.temp}</div>
+      <div class="text-xs ${c.color} font-bold">${c.cond}</div>
+    </div>
+  `).join('');
+
+  const list = document.getElementById('decoy-mandi-list');
+  list.innerHTML = d.rates.map(r => `
+    <div class="py-2.5 flex justify-between gap-2">
+      <span>${r.item}</span>
+      <span class="font-extrabold text-emerald-800">${r.price}</span>
+    </div>
+  `).join('');
+}
+
+// ==================== MASTER LANGUAGE CONTROLLER ====================
+function changeLanguage(lang) {
+  if (!translations[lang]) lang = 'hi';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  stopAudioPlayback();
+  stopVoiceInput();
+
+  // Update Language Pills
+  ['hi', 'en'].forEach(l => {
+    const btn = document.getElementById('btn-lang-' + l);
+    if (!btn) return;
+    if (l === lang) {
+      btn.className = 'lang-pill bg-white text-slate-950 font-bold text-sm px-4 py-2 rounded-full shadow-sm cursor-pointer transition';
+    } else {
+      btn.className = 'lang-pill text-white/90 hover:text-white font-semibold text-sm px-4 py-2 rounded-full cursor-pointer transition';
+    }
+  });
+
+  const t = translations[lang];
+  document.title = t.docCloakTitle;
+
+  // Accessibility Bar
+  document.getElementById('font-size-label').textContent = t.fontSizeLabel;
+  document.getElementById('btn-font-normal').textContent = t.fontNormal;
+  document.getElementById('btn-font-large').textContent = t.fontLarge;
+  document.getElementById('btn-font-xlarge').textContent = t.fontXLarge;
+  document.getElementById('toolbar-privacy-btn').textContent = t.toolbarPrivacyBtn;
+
+  // Header & Safety Bar
+  document.getElementById('hero-title').textContent = t.heroTitle;
+  document.getElementById('hero-tag').textContent = t.heroTag;
+  document.getElementById('hero-desc').textContent = t.heroDesc;
+  document.getElementById('exit-bar-text').textContent = t.exitBarText;
+  document.getElementById('decoy-btn-text').textContent = t.decoyBtnText;
+  document.getElementById('exit-btn-text').textContent = t.exitBtnText;
+  document.getElementById('privacy-text').innerHTML = t.privacyText;
+  document.getElementById('privacy-learn-link').textContent = t.privacyLearnLink;
+
+  // SOS Helpline Bar
+  document.getElementById('sos-title').innerHTML = t.sosTitle;
+  document.getElementById('sos-desc').textContent = t.sosDesc;
+  document.getElementById('btn-181').textContent = t.btn181;
+  document.getElementById('btn-112').textContent = t.btn112;
+
+  // Voice Guide Banner
+  document.getElementById('audio-banner-title').textContent = t.audioBannerTitle;
+  document.getElementById('audio-banner-desc').innerHTML = t.audioBannerDesc;
+  document.getElementById('speed-label').textContent = t.speedLabel;
+  document.getElementById('speed-slow').textContent = t.speedSlow;
+  document.getElementById('speed-norm').textContent = t.speedNorm;
+
+  // Navigation Tabs
+  document.getElementById('tab-rights').textContent = t.tabRights;
+  document.getElementById('tab-osc').textContent = t.tabOsc;
+  document.getElementById('tab-safety').textContent = t.tabSafety;
+  document.getElementById('tab-data').textContent = t.tabData;
+
+  // Section 1: Legal Rights
+  document.getElementById('rights-group-heading').innerHTML = t.rightsHeading;
+  document.getElementById('faq-search-input').placeholder = t.searchPlaceholder;
+  document.getElementById('expand-all-btn').textContent = allExpanded ? t.collapseAllTxt : t.expandAllTxt;
+  renderCategoryPills();
+  renderFaqs();
+
+  // Section 2: OSC Directory
+  document.getElementById('osc-heading').innerHTML = t.oscHeading;
+  document.getElementById('osc-intro-text').innerHTML = t.oscIntro;
+  document.getElementById('osc-select-label').textContent = t.oscSelectLabel;
+  document.getElementById('osc-free-note').textContent = t.oscFreeNote;
+  populateOscDropdown();
+  renderOscDetails();
+
+  // Section 3: Safety & Readiness Checklist
+  document.getElementById('safety-heading').innerHTML = t.safetyHeading;
+  document.getElementById('safety-reset-btn').textContent = t.safetyResetBtn;
+  document.getElementById('safety-intro').textContent = t.safetyIntro;
+  document.getElementById('flow-title').textContent = t.flowTitle;
+  renderSafetyPlanner();
+
+  // Section 4: Survey Data & NFHS-5
+  document.getElementById('data-heading').innerHTML = t.dataHeading;
+  document.getElementById('data-intro-text').textContent = t.dataIntro;
+  renderSurveyDataSection();
+
+  // Footer
+  document.getElementById('footer-line-1').textContent = t.footerLine1;
+  document.getElementById('footer-line-2').textContent = t.footerLine2;
+
+  // Privacy Modal
+  document.getElementById('priv-modal-title').textContent = t.privModalTitle;
+  document.getElementById('priv-modal-body').innerHTML = t.privModalHtml;
+  document.getElementById('priv-test-decoy-btn').textContent = t.privModalTestBtn;
+  document.getElementById('priv-close-btn').textContent = t.privModalCloseBtn;
+
+  // Decoy Screen
+  renderDecoyScreen();
+
+  // Chatbot
+  document.getElementById('bot-btn-label').textContent = t.botBtnLabel;
+  document.getElementById('chat-header-name').textContent = t.chatHeaderName;
+  document.getElementById('chat-header-sub').textContent = t.chatHeaderSub;
+  document.getElementById('chat-clear-btn').textContent = t.chatClearBtn;
+  document.getElementById('chat-user-input').placeholder = t.chatPlaceholder;
+  document.getElementById('chat-mic-btn').title = t.micTitle;
+  resetChatWelcome();
+}
+
+// ==================== CATEGORY PILLS & HIGH-CONTRAST FAQ CARDS ====================
+function renderCategoryPills() {
+  const row = document.getElementById('category-pills-row');
+  row.innerHTML = '';
+  const cats = translations[currentLang].categories;
+
+  cats.forEach(c => {
+    const active = (c.id === currentCategory);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = active
+      ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-sm cursor-pointer transition'
+      : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:text-slate-950 cursor-pointer transition shadow-sm';
+    btn.textContent = c.label;
+    btn.onclick = () => {
+      currentCategory = c.id;
+      renderCategoryPills();
+      renderFaqs();
+    };
+    row.appendChild(btn);
+  });
+}
+
+function expandAllFaqs() {
+  allExpanded = !allExpanded;
+  const t = translations[currentLang];
+  document.getElementById('expand-all-btn').textContent = allExpanded ? t.collapseAllTxt : t.expandAllTxt;
+  document.querySelectorAll('.faq-card').forEach(card => {
+    const header = card.querySelector('.faq-header');
+    if (allExpanded) {
+      card.classList.add('open');
+      if (header) header.setAttribute('aria-expanded', 'true');
+    } else {
+      card.classList.remove('open');
+      if (header) header.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+function filterFaqs() {
+  const q = document.getElementById('faq-search-input').value.trim();
+  const clearBtn = document.getElementById('faq-search-clear');
+  if (q.length > 0) clearBtn.classList.remove('hidden');
+  else clearBtn.classList.add('hidden');
+  renderFaqs();
+}
+
+function clearFaqSearch() {
+  document.getElementById('faq-search-input').value = '';
+  document.getElementById('faq-search-clear').classList.add('hidden');
+  renderFaqs();
+}
+
+function syncActiveAudioCardUI(faqId) {
+  const t = translations[currentLang];
+  const card = document.getElementById('faq-card-' + faqId);
+  const playBtn = document.getElementById('play-btn-' + faqId);
+  const stopBtn = document.getElementById('stop-btn-' + faqId);
+  const statusLbl = document.getElementById('status-lbl-' + faqId);
+  const header = card ? card.querySelector('.faq-header') : null;
+
+  if (card) card.classList.add('open', 'speaking-active');
+  if (header) header.setAttribute('aria-expanded', 'true');
+  if (stopBtn) stopBtn.classList.remove('hidden');
+
+  if (audioState.isPaused) {
+    if (playBtn) {
+      playBtn.innerHTML = t.resumeBtnLabel;
+      playBtn.className = 'bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold text-sm px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer transition';
+    }
+    if (statusLbl) statusLbl.innerHTML = `⏸ ${t.pausedLabel}`;
+  } else {
+    if (playBtn) {
+      playBtn.innerHTML = t.pauseBtnLabel;
+      playBtn.className = 'bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold text-sm px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer transition';
+    }
+    if (statusLbl) {
+      statusLbl.innerHTML = `<span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span> ${t.speakingNowLabel}`;
+    }
+  }
+  updateAudioTimerUI(faqId);
+}
+
+function renderFaqs() {
+  const container = document.getElementById('qa-cards-container');
+  container.innerHTML = '';
+  const query = document.getElementById('faq-search-input').value.trim().toLowerCase();
+  const t = translations[currentLang];
+  const allFaqs = t.faqs;
+
+  const filtered = allFaqs.filter(f => {
+    const matchCat = (currentCategory === 'all' || f.cat === currentCategory);
+    const plainAnswer = stripHtmlTags(f.a).toLowerCase();
+    const matchQuery = !query || f.q.toLowerCase().includes(query) || plainAnswer.includes(query) || f.section.toLowerCase().includes(query);
+    return matchCat && matchQuery;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="hc-card p-6 text-center t-body font-bold text-slate-900">
+        ${t.noResultsMsg}
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach((faq, index) => {
+    const adjTotal = getAdjustedDuration(faq.durationSec);
+    const totalFormatted = formatSeconds(adjTotal);
+    const isActive = (audioState.activeFaqId === faq.id && audioState.isPlaying);
+    const isOpen = (index === 0 || allExpanded || isActive);
+
+    const card = document.createElement('div');
+    card.id = 'faq-card-' + faq.id;
+    card.className = 'hc-card faq-card overflow-hidden' + (isOpen ? ' open' : '');
+    card.innerHTML = `
+      <div role="button" tabindex="0" aria-expanded="${isOpen ? 'true' : 'false'}" class="faq-header p-5 cursor-pointer flex items-center justify-between gap-3 select-none bg-white hover:bg-slate-50/60 transition" onclick="toggleCard(this)" onkeydown="handleCardKeydown(event, this)">
+        <div class="flex items-start gap-3.5">
+          <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">
+            ${faq.id}
+          </div>
+          <h4 class="t-q text-slate-900">${faq.q}</h4>
+        </div>
+        <span class="faq-chevron text-slate-600 font-bold text-xs transition-transform duration-200 shrink-0 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center" aria-hidden="true">▼</span>
+      </div>
+
+      <div class="faq-body px-5 pb-5 border-t border-slate-100 bg-white">
+        <!-- Legal Section Badge -->
+        <div class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-900 border border-indigo-200/80 text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full mt-3.5 mb-2.5">
+          <span aria-hidden="true">⚖️</span> ${faq.section}
+        </div>
+
+        <!-- High-Contrast Answer Body -->
+        <div class="t-body text-slate-800">
+          ${faq.a}
+        </div>
+
+        <!-- REAL-TIME SECOND-BY-SECOND AUDIO PLAYER BAR -->
+        <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center gap-3">
+          <!-- Play / Pause Toggle Button -->
+          <button type="button" id="play-btn-${faq.id}" onclick="handleAudioToggle(event, ${faq.id})" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer transition">
+            ${t.playBtnLabel}
+          </button>
+
+          <!-- Stop / Reset Button (Hidden until active) -->
+          <button type="button" id="stop-btn-${faq.id}" onclick="handleAudioStop(event, ${faq.id})" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full shrink-0 cursor-pointer transition shadow-sm">
+            ${t.stopBtnLabel}
+          </button>
+
+          <!-- Interactive Scrubbing Progress Bar & Status -->
+          <div class="flex-1 min-w-[160px]">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+              <span id="status-lbl-${faq.id}" class="flex items-center gap-1.5 text-emerald-800">
+                ${t.audioGuideIdleLabel}
+              </span>
+              <!-- Real-time Elapsed / Total Seconds Counter -->
+              <span id="timer-lbl-${faq.id}" class="font-mono text-xs bg-white px-2.5 py-0.5 rounded-full border border-slate-200 text-slate-700">
+                0:00 / ${totalFormatted}
+              </span>
+            </div>
+            <div role="slider" tabindex="0" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="${adjTotal}" aria-valuenow="0" onclick="scrubAudioProgress(event, ${faq.id})" onkeydown="handleScrubKeydown(event, ${faq.id})" class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden cursor-pointer relative" title="${t.seekTooltip}">
+              <div id="wave-${faq.id}" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 w-0 transition-all duration-150 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+
+    if (isActive) {
+      syncActiveAudioCardUI(faq.id);
+    }
+  });
+}
+
+function toggleCard(headerEl) {
+  const card = headerEl.parentElement;
+  const isNowOpen = card.classList.toggle('open');
+  headerEl.setAttribute('aria-expanded', isNowOpen ? 'true' : 'false');
+}
+
+function handleCardKeydown(event, headerEl) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggleCard(headerEl);
+  }
+}
+
+// ==================== REAL-TIME SECOND-BY-SECOND AUDIO ENGINE ====================
+function setSpeechSpeed(rate) {
+  speechSpeed = rate;
+  const slowBtn = document.getElementById('speed-slow');
+  const normBtn = document.getElementById('speed-norm');
+  if (rate === 0.85) {
+    slowBtn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-700 text-white cursor-pointer shadow-sm transition';
+    normBtn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:text-slate-950 cursor-pointer transition';
+  } else {
+    normBtn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-700 text-white cursor-pointer shadow-sm transition';
+    slowBtn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:text-slate-950 cursor-pointer transition';
+  }
+
+  const activeId = audioState.activeFaqId;
+  const wasPlaying = audioState.isPlaying && !audioState.isPaused;
+  stopAudioPlayback();
+  renderFaqs();
+  if (activeId && wasPlaying) {
+    startAudioForFaq(activeId, 0);
+  }
+}
+
+function stopAudioPlayback() {
+  audioState.sessionId++;
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  if (audioState.timerId) {
+    clearInterval(audioState.timerId);
+    audioState.timerId = null;
+  }
+
+  const prevId = audioState.activeFaqId;
+  audioState.activeFaqId = null;
+  audioState.isPlaying = false;
+  audioState.isPaused = false;
+  audioState.elapsedSec = 0;
+  audioState.utterance = null;
+
+  if (prevId) {
+    resetCardAudioUI(prevId);
+  }
+}
+
+function resetCardAudioUI(faqId) {
+  const t = translations[currentLang];
+  const faqObj = t.faqs.find(f => f.id === faqId);
+  const totalSec = faqObj ? getAdjustedDuration(faqObj.durationSec) : 20;
+
+  const card = document.getElementById('faq-card-' + faqId);
+  const playBtn = document.getElementById('play-btn-' + faqId);
+  const stopBtn = document.getElementById('stop-btn-' + faqId);
+  const wave = document.getElementById('wave-' + faqId);
+  const timerLbl = document.getElementById('timer-lbl-' + faqId);
+  const statusLbl = document.getElementById('status-lbl-' + faqId);
+
+  if (card) card.classList.remove('speaking-active');
+  if (playBtn) {
+    playBtn.innerHTML = t.playBtnLabel;
+    playBtn.className = 'bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer transition';
+  }
+  if (stopBtn) stopBtn.classList.add('hidden');
+  if (wave) wave.style.width = '0%';
+  if (timerLbl) timerLbl.textContent = `0:00 / ${formatSeconds(totalSec)}`;
+  if (statusLbl) statusLbl.innerHTML = t.audioGuideIdleLabel;
+}
+
+function handleAudioToggle(event, faqId) {
+  event.stopPropagation();
+
+  // Case 1: Clicking Play/Pause on the currently active card
+  if (audioState.activeFaqId === faqId) {
+    if (audioState.isPlaying && !audioState.isPaused) {
+      pauseAudioPlayback(faqId);
+      return;
+    } else if (audioState.isPaused) {
+      resumeAudioPlayback(faqId);
+      return;
+    }
+  }
+
+  // Case 2: Starting a new card
+  stopAudioPlayback();
+  startAudioForFaq(faqId, 0);
+}
+
+function handleAudioStop(event, faqId) {
+  event.stopPropagation();
+  stopAudioPlayback();
+}
+
+function pauseAudioPlayback(faqId) {
+  const t = translations[currentLang];
+  audioState.isPaused = true;
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.pause(); } catch (e) {}
+  }
+  const playBtn = document.getElementById('play-btn-' + faqId);
+  const statusLbl = document.getElementById('status-lbl-' + faqId);
+  if (playBtn) {
+    playBtn.innerHTML = t.resumeBtnLabel;
+    playBtn.className = 'bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold text-sm px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer transition';
+  }
+  if (statusLbl) statusLbl.innerHTML = `⏸ ${t.pausedLabel}`;
+}
+
+function resumeAudioPlayback(faqId) {
+  const t = translations[currentLang];
+  audioState.isPaused = false;
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.resume(); } catch (e) {}
+  }
+  const playBtn = document.getElementById('play-btn-' + faqId);
+  const statusLbl = document.getElementById('status-lbl-' + faqId);
+  if (playBtn) {
+    playBtn.innerHTML = t.pauseBtnLabel;
+    playBtn.className = 'bg-amber-300 hover:bg-amber-200 text-slate-950 font-bold text-sm px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer transition';
+  }
+  if (statusLbl) {
+    statusLbl.innerHTML = `<span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span> ${t.speakingNowLabel}`;
+  }
+}
+
+function scrubAudioProgress(event, faqId) {
+  event.stopPropagation();
+  const bar = event.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  if (!rect.width) return;
+
+  const clickX = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+  const ratio = clickX / rect.width;
+
+  const t = translations[currentLang];
+  const faqObj = t.faqs.find(f => f.id === faqId);
+  if (!faqObj) return;
+
+  const totalSec = getAdjustedDuration(faqObj.durationSec);
+  const targetSec = Math.min(totalSec - 1, Math.max(0, Math.floor(ratio * totalSec)));
+
+  stopAudioPlayback();
+  startAudioForFaq(faqId, targetSec);
+}
+
+function handleScrubKeydown(event, faqId) {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  event.stopPropagation();
+  const t = translations[currentLang];
+  const faqObj = t.faqs.find(f => f.id === faqId);
+  if (!faqObj) return;
+  const totalSec = getAdjustedDuration(faqObj.durationSec);
+  const baseSec = (audioState.activeFaqId === faqId) ? audioState.elapsedSec : 0;
+  const step = event.key === 'ArrowRight' ? 3 : -3;
+  const targetSec = Math.min(totalSec - 1, Math.max(0, Math.round(baseSec + step)));
+  stopAudioPlayback();
+  startAudioForFaq(faqId, targetSec);
+}
+
+function startAudioForFaq(faqId, startAtSec = 0) {
+  const t = translations[currentLang];
+  const faqObj = t.faqs.find(f => f.id === faqId);
+  if (!faqObj) return;
+
+  const totalSec = getAdjustedDuration(faqObj.durationSec);
+  const sessionId = ++audioState.sessionId;
+  audioState.activeFaqId = faqId;
+  audioState.isPlaying = true;
+  audioState.isPaused = false;
+  audioState.elapsedSec = startAtSec;
+  audioState.totalSec = totalSec;
+
+  syncActiveAudioCardUI(faqId);
+
+  // Prepare Web Speech API Utterance (if supported)
+  const sep = currentLang === 'en' ? '. ' : '। ';
+  const fullPlainText = faqObj.q + sep + stripHtmlTags(faqObj.a);
+  let spokenText = fullPlainText;
+  if (startAtSec > 0 && totalSec > 0) {
+    const charIndex = Math.floor((startAtSec / totalSec) * fullPlainText.length);
+    spokenText = fullPlainText.slice(charIndex);
+  }
+
+  let ttsActive = false;
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      utterance.lang = faqObj.speechLang || 'hi-IN';
+      utterance.rate = speechSpeed;
+      audioState.utterance = utterance;
+      ttsActive = true;
+
+      utterance.onend = () => {
+        if (audioState.sessionId === sessionId && audioState.activeFaqId === faqId && audioState.elapsedSec >= 2) {
+          audioState.elapsedSec = audioState.totalSec;
+          updateAudioTimerUI(faqId);
+          setTimeout(() => {
+            if (audioState.sessionId === sessionId && audioState.activeFaqId === faqId) {
+              stopAudioPlayback();
+            }
+          }, 400);
+        }
+      };
+
+      utterance.onerror = () => {
+        ttsActive = false;
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      ttsActive = false;
+    }
+  }
+
+  // Real-Time Second-by-Second Tick Timer (Updates every 250ms; never cuts off active TTS mid-sentence)
+  let lastTick = Date.now();
+  const hardMaxSec = totalSec * 2 + 20;
+  audioState.timerId = setInterval(() => {
+    if (audioState.sessionId !== sessionId || !audioState.isPlaying || audioState.isPaused || audioState.activeFaqId !== faqId) {
+      lastTick = Date.now();
+      return;
+    }
+    const now = Date.now();
+    const deltaSec = (now - lastTick) / 1000;
+    lastTick = now;
+
+    audioState.elapsedSec += deltaSec;
+
+    const isTtsSpeaking = ttsActive && ('speechSynthesis' in window) && window.speechSynthesis.speaking;
+
+    // Extend displayed total cleanly if TTS voice is slower than estimated durationSec
+    if (isTtsSpeaking && audioState.elapsedSec >= audioState.totalSec && audioState.elapsedSec < hardMaxSec) {
+      audioState.totalSec = Math.ceil(audioState.elapsedSec) + 1;
+      updateAudioTimerUI(faqId);
+      return;
+    }
+
+    if (audioState.elapsedSec >= audioState.totalSec) {
+      audioState.elapsedSec = audioState.totalSec;
+      updateAudioTimerUI(faqId);
+      setTimeout(() => {
+        if (audioState.sessionId === sessionId && audioState.activeFaqId === faqId) {
+          stopAudioPlayback();
+        }
+      }, 350);
+      return;
+    }
+
+    updateAudioTimerUI(faqId);
+  }, 250);
+}
+
+function updateAudioTimerUI(faqId) {
+  const wave = document.getElementById('wave-' + faqId);
+  const timerLbl = document.getElementById('timer-lbl-' + faqId);
+  const pct = audioState.totalSec > 0
+    ? Math.min(100, Math.round((audioState.elapsedSec / audioState.totalSec) * 100))
+    : 0;
+
+  if (wave) {
+    wave.style.width = pct + '%';
+    const slider = wave.parentElement;
+    if (slider) {
+      slider.setAttribute('aria-valuemax', String(Math.round(audioState.totalSec)));
+      slider.setAttribute('aria-valuenow', String(Math.round(audioState.elapsedSec)));
+    }
+  }
+  if (timerLbl) {
+    timerLbl.textContent = `${formatSeconds(audioState.elapsedSec)} / ${formatSeconds(audioState.totalSec)}`;
+  }
+}
+
+function speakRawText(htmlStr) {
+  stopAudioPlayback();
+  const t = translations[currentLang];
+  if (!('speechSynthesis' in window)) {
+    showToast(t.speechUnsupportedToast);
+    return;
+  }
+  const clean = stripHtmlTags(htmlStr);
+  if (!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = currentLang === 'en' ? 'en-IN' : 'hi-IN';
+  u.rate = speechSpeed;
+  audioState.utterance = u;
+  window.speechSynthesis.speak(u);
+}
+
+// ==================== SECTION 2: ONE STOP CENTRE (OSC) RENDERER ====================
+function populateOscDropdown() {
+  const select = document.getElementById('osc-district-select');
+  const currentVal = (select.value && oscDirectory[select.value]) ? select.value : 'thane';
+  select.innerHTML = '';
+
+  Object.keys(oscDirectory).forEach(key => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = oscDirectory[key].label[currentLang];
+    select.appendChild(opt);
+  });
+  select.value = currentVal;
+}
+
+function renderOscDetails() {
+  const distKey = document.getElementById('osc-district-select').value || 'thane';
+  const d = oscDirectory[distKey] || oscDirectory.thane;
+  const t = translations[currentLang];
+  const box = document.getElementById('osc-result-box');
+
+  box.innerHTML = `
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div class="space-y-1.5">
+        <h4 class="t-h2 text-slate-900">${d.name[currentLang]}</h4>
+        <p class="t-body text-slate-700">
+          <strong>${t.oscAddressLabel}</strong> ${d.address[currentLang]}
+        </p>
+        <p class="t-body text-slate-700">
+          <strong>${t.oscHelplineLabel}</strong> <span class="font-bold text-rose-700">${d.helpline} / 181</span>
+        </p>
+      </div>
+      <a href="tel:${d.helpline}" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base px-5 py-3 rounded-full shadow-md shadow-emerald-700/20 transition transform hover:-translate-y-0.5 flex items-center gap-2 shrink-0">
+        📞 ${t.oscCallNow} (${d.helpline})
+      </a>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-200">
+      ${d.services[currentLang].map(s => `
+        <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 t-sm font-semibold px-3.5 py-1.5 rounded-full">
+          ✓ ${s}
+        </span>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ==================== SECTION 3: INTERACTIVE SAFETY CHECKLIST ====================
+function renderSafetyPlanner() {
+  const t = translations[currentLang];
+  const container = document.getElementById('safety-checklist-container');
+  container.innerHTML = '';
+
+  t.safetyItems.forEach((itemText, idx) => {
+    const isChecked = checkedSafetyIndices.has(idx);
+    const row = document.createElement('div');
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('aria-checked', isChecked ? 'true' : 'false');
+    row.setAttribute('tabindex', '0');
+    row.onclick = () => toggleSafetyCheck(idx);
+    row.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleSafetyCheck(idx);
+      }
+    };
+    row.className = `p-4 rounded-2xl border cursor-pointer flex items-start gap-3.5 transition select-none ${
+      isChecked
+        ? 'bg-emerald-50/70 border-emerald-300 text-slate-900'
+        : 'bg-slate-50/60 border-slate-200 text-slate-900 hover:bg-white hover:border-slate-300'
+    }`;
+    row.innerHTML = `
+      <div class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition ${
+        isChecked ? 'bg-emerald-700 text-white shadow-sm' : 'border-2 border-slate-400 bg-white'
+      }" aria-hidden="true">
+        ${isChecked ? '✓' : ''}
+      </div>
+      <span class="t-body font-medium ${isChecked ? 'line-through text-slate-500' : 'text-slate-900'}">${itemText}</span>
+    `;
+    container.appendChild(row);
+  });
+
+  const total = t.safetyItems.length;
+  const done = checkedSafetyIndices.size;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('safety-progress-fill').style.width = pct + '%';
+  document.getElementById('safety-progress-text').textContent = `${done} / ${total} ${t.safetyProgressSuffix} (${pct}%)`;
+
+  const flowGrid = document.getElementById('flow-steps-grid');
+  flowGrid.innerHTML = t.flowSteps.map(f => `
+    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+      <div class="inline-block bg-indigo-100 text-indigo-900 font-bold text-xs px-3 py-1 rounded-full mb-2">${f.step}</div>
+      <div class="t-q text-slate-900 mb-1">${f.title}</div>
+      <p class="t-body text-slate-700">${f.desc}</p>
+    </div>
+  `).join('');
+}
+
+function toggleSafetyCheck(idx) {
+  if (checkedSafetyIndices.has(idx)) checkedSafetyIndices.delete(idx);
+  else checkedSafetyIndices.add(idx);
+  renderSafetyPlanner();
+}
+
+function resetSafetyChecklist() {
+  checkedSafetyIndices.clear();
+  renderSafetyPlanner();
+}
+
+// ==================== SECTION 4: SURVEY & NFHS-5 RENDERER ====================
+function renderSurveyDataSection() {
+  const t = translations[currentLang];
+  const grid = document.getElementById('data-metrics-grid');
+  grid.innerHTML = t.dataMetrics.map(m => `
+    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-center">
+      <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700">${m.num}</div>
+      <div class="t-sm text-slate-700 mt-1.5">${m.lbl}</div>
+    </div>
+  `).join('');
+
+  const bars = document.getElementById('data-bars-container');
+  bars.innerHTML = t.dataBars.map(b => `
+    <div>
+      <div class="flex justify-between t-sm text-slate-800 mb-1.5 gap-2">
+        <span>${b.label}</span>
+        <span class="font-bold text-emerald-800 shrink-0">${b.pct}%</span>
+      </div>
+      <div class="h-3 bg-slate-100 border border-slate-200 rounded-full overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full" style="width: ${b.pct}%"></div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('data-conclusion-box').innerHTML = t.dataConclusion;
+}
+
+// ==================== TAB NAVIGATION CONTROLLER ====================
+function switchSection(secId) {
+  stopAudioPlayback();
+  const tabs = ['rights', 'osc', 'safety', 'data'];
+  tabs.forEach(id => {
+    const btn = document.getElementById('tab-' + id);
+    const sec = document.getElementById('section-' + id);
+    if (id === secId) {
+      btn.className = 'tab-item bg-slate-900 text-white font-bold text-sm sm:text-base p-3 rounded-xl shadow-md text-center cursor-pointer transition';
+      btn.setAttribute('aria-selected', 'true');
+      sec.classList.remove('hidden');
+      sec.classList.add('tab-panel-anim');
+    } else {
+      btn.className = 'tab-item bg-white/80 text-slate-700 hover:bg-white hover:text-slate-950 font-semibold text-sm sm:text-base p-3 rounded-xl text-center cursor-pointer transition';
+      btn.setAttribute('aria-selected', 'false');
+      sec.classList.add('hidden');
+      sec.classList.remove('tab-panel-anim');
+    }
+  });
+}
+
+// ==================== HIGH-CONTRAST BILINGUAL AI CHATBOT ====================
+function toggleChatWindow() {
+  document.getElementById('chatbot-window').classList.toggle('open');
+}
+
+function resetChatWelcome() {
+  const t = translations[currentLang];
+  const msgBox = document.getElementById('chat-messages');
+  msgBox.innerHTML = `
+    <div class="bg-white border border-slate-200 text-slate-800 p-4 rounded-2xl rounded-bl-sm t-body font-medium leading-relaxed shadow-sm">
+      ${t.botWelcome}
+    </div>
+    <div class="flex flex-col gap-2 pt-1" id="chat-chips-row">
+      ${t.chips.map(chip => `
+        <button type="button" onclick="sendQuickPromptById(${chip.faqId})" class="bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl text-left transition cursor-pointer">
+          ${chip.text}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function clearChatHistory() {
+  stopAudioPlayback();
+  resetChatWelcome();
+}
+
+function sendQuickPromptById(faqId) {
+  const faq = translations[currentLang].faqs.find(f => f.id === faqId);
+  if (!faq) return;
+  appendUserMessage(faq.q);
+  setTimeout(() => {
+    appendBotMessage(faq.a);
+  }, 240);
+}
+
+function submitUserChat() {
+  const input = document.getElementById('chat-user-input');
+  const val = input.value.trim();
+  if (!val) return;
+  appendUserMessage(val);
+  input.value = '';
+
+  setTimeout(() => {
+    const reply = matchBotIntent(val);
+    appendBotMessage(reply);
+  }, 300);
+}
+
+function matchBotIntent(inputStr) {
+  const s = inputStr.toLowerCase();
+  const t = translations[currentLang];
+  const getFaq = (id) => (t.faqs.find(f => f.id === id) || {}).a || t.botFallbackHtml;
+
+  // 1. True physical-danger / immediate emergency check (word-bounded for ASCII so "married"/"without"/"help" don't false-trigger)
+  const emergencyAscii = /\b(mar|maar|peet|beat|beating|beaten|hitting|hits|hit me|assault|danger|threat|threaten|threatening|emergency|blood|bleeding|kill|suicide|call police|need police|save me|abuse)\b/;
+  const emergencyIndic = /मारता|मारपीट|मारहाण|पीट|खतरा|धोका|बचाओ|धमकी|खून|जीवाला/;
+  if (emergencyAscii.test(s) || emergencyIndic.test(s)) {
+    return t.botEmergencyHtml;
+  }
+
+  // 2. Specific legal topics (lawyer/DLSA checked before generic money/fee; FIR checked cleanly)
+  if (/\b(lawyer|advocate|dlsa|legal aid)\b|वकील|अदालत|न्यायालय|फीस/.test(s)) {
+    return getFaq(7);
+  }
+  if (/\b(fir|police case|police complaint|criminal|jail)\b|केस|जेल|थाने|गुन्हा|तक्रार/.test(s)) {
+    return getFaq(2);
+  }
+  if (/\b(stridhan|gold|jewel|jewelry|jewellery|dowry|gift|gifts)\b|स्त्रीधन|गहने|सोना|दागिने|हुंडा/.test(s)) {
+    return getFaq(5);
+  }
+  if (/\b(ghar|home|house|evict|throw|reside|in-law|in-laws|sasural)\b|घर|ससुराल|निकाल|बाहेर|राहण्याचा/.test(s)) {
+    return getFaq(1);
+  }
+  if (/\b(paisa|money|maintenance|kharcha|income|food|expense|expenses|school fee)\b|पैसा|पैसे|खर्चा|भरण|पोटगी|आर्थिक/.test(s)) {
+    return getFaq(3);
+  }
+  if (/\b(child|children|baby|kid|kids|custody|son|daughter)\b|बच्चे|बच्चा|कस्टडी|मुले|ताबा/.test(s)) {
+    return getFaq(4);
+  }
+  if (/\b(sakhi|osc|center|centre|shelter|hospital|counsellor|counselor)\b|सखी|केंद्र|आश्रय|सेंटर|निवारा/.test(s)) {
+    return getFaq(6);
+  }
+  if (/\b(phone|history|check|hide|secret|privacy|incognito)\b|फोन|हिस्ट्री|चेक|छुपा|लपवा|गोपनीय/.test(s)) {
+    return getFaq(8);
+  }
+
+  return t.botFallbackHtml;
+}
+
+function handleChatEnter(e) {
+  if (e.key === 'Enter') submitUserChat();
+}
+
+function appendUserMessage(text) {
+  const msgBox = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'bg-slate-900 text-white px-4 py-3 rounded-2xl rounded-br-sm t-body font-medium max-w-[85%] w-fit self-end ml-auto shadow-sm';
+  div.textContent = text;
+  msgBox.appendChild(div);
+  msgBox.scrollTop = msgBox.scrollHeight;
+}
+
+function appendBotMessage(htmlText) {
+  const t = translations[currentLang];
+  const msgBox = document.getElementById('chat-messages');
+  const wrap = document.createElement('div');
+  wrap.className = 'bg-white border border-slate-200 text-slate-800 p-4 rounded-2xl rounded-bl-sm t-body max-w-[92%] w-fit shadow-sm space-y-2.5';
+
+  const contentDiv = document.createElement('div');
+  contentDiv.className = 'leading-relaxed font-medium text-slate-800';
+  contentDiv.innerHTML = htmlText;
+
+  const listenBtn = document.createElement('button');
+  listenBtn.type = 'button';
+  listenBtn.className = 'text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 px-3.5 py-1.5 rounded-full cursor-pointer transition';
+  listenBtn.textContent = t.listenReplyBtn;
+  listenBtn.onclick = () => speakRawText(htmlText);
+
+  wrap.appendChild(contentDiv);
+  wrap.appendChild(listenBtn);
+  msgBox.appendChild(wrap);
+  msgBox.scrollTop = msgBox.scrollHeight;
+}
+
+// ==================== VOICE-TO-TEXT MICROPHONE INPUT ====================
+function stopVoiceInput() {
+  const micBtn = document.getElementById('chat-mic-btn');
+  if (micBtn) micBtn.classList.remove('mic-recording');
+  if (activeRecognition) {
+    try { activeRecognition.abort(); } catch (e) {}
+    activeRecognition = null;
+  }
+}
+
+function startVoiceInput() {
+  const t = translations[currentLang];
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    showToast(t.voiceInputUnsupportedToast);
+    return;
+  }
+
+  // Toggle off if already recording
+  if (activeRecognition) {
+    stopVoiceInput();
+    return;
+  }
+
+  const micBtn = document.getElementById('chat-mic-btn');
+  const rec = new SpeechRec();
+  rec.lang = currentLang === 'en' ? 'en-IN' : 'hi-IN';
+  rec.interimResults = false;
+  activeRecognition = rec;
+
+  micBtn.classList.add('mic-recording');
+  rec.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('chat-user-input').value = transcript;
+    submitUserChat();
+  };
+  rec.onerror = () => {
+    micBtn.classList.remove('mic-recording');
+    activeRecognition = null;
+    showToast(t.voiceInputErrorToast);
+  };
+  rec.onend = () => {
+    micBtn.classList.remove('mic-recording');
+    activeRecognition = null;
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    stopVoiceInput();
+    showToast(t.voiceInputErrorToast);
+  }
+}
+
+// ==================== CAMOUFLAGE, DECOY & PANIC EXIT ====================
+function toggleDecoyMode(show) {
+  stopAudioPlayback();
+  stopVoiceInput();
+  const decoy = document.getElementById('decoy-weather-screen');
+  if (show) {
+    renderDecoyScreen();
+    document.title = "IMD Weather & Mandi Update — Regional Portal";
+    decoy.classList.remove('hidden');
+  } else {
+    decoy.classList.add('hidden');
+    document.title = translations[currentLang].docCloakTitle;
+  }
+}
+
+function togglePrivacyModal(show) {
+  const modal = document.getElementById('privacy-modal');
+  if (show) {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  } else {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+}
+
+function executeQuickExit() {
+  stopAudioPlayback();
+  stopVoiceInput();
+  document.title = "Google Weather Forecast";
+  try {
+    window.history.replaceState(null, "Google Weather Forecast", window.location.pathname);
+  } catch (e) {}
+  document.body.innerHTML = "<div style='padding:24px;font-family:sans-serif;font-weight:bold;color:#0F172A;'>Loading Regional Weather Forecast...</div>";
+  window.location.replace("https://www.google.com/search?q=today+weather+forecast+and+mandi+bhav");
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const now = Date.now();
+    if (now - lastEscTime < 600) {
+      executeQuickExit();
+    } else {
+      lastEscTime = now;
+      toggleDecoyMode(true);
+    }
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopAudioPlayback();
+    stopVoiceInput();
+    document.title = "IMD Weather & Mandi Update — Local Forecast";
+  } else {
+    const decoy = document.getElementById('decoy-weather-screen');
+    if (decoy && decoy.classList.contains('hidden')) {
+      document.title = translations[currentLang].docCloakTitle;
+    }
+  }
+});
+
+// ==================== VIEWPORT SWITCHER (DESKTOP VS PHONE) ====================
+function setViewMode(mode) {
+  const frame = document.getElementById('app-frame');
+  const btnDesk = document.getElementById('btn-view-desktop');
+  const btnMob = document.getElementById('btn-view-mobile');
+
+  if (mode === 'mobile') {
+    frame.classList.add('phone-frame');
+    btnMob.className = 'bg-white text-slate-950 font-bold px-3 py-1 rounded-full text-xs cursor-pointer shadow-sm transition';
+    btnDesk.className = 'text-slate-200 hover:text-white font-semibold px-3 py-1 rounded-full text-xs cursor-pointer transition';
+  } else {
+    frame.classList.remove('phone-frame');
+    btnDesk.className = 'bg-white text-slate-950 font-bold px-3 py-1 rounded-full text-xs cursor-pointer shadow-sm transition';
+    btnMob.className = 'text-slate-200 hover:text-white font-semibold px-3 py-1 rounded-full text-xs cursor-pointer transition';
+  }
+}
+
+// Initialize App on Load
+window.addEventListener('DOMContentLoaded', () => {
+  changeLanguage('hi');
+});
+</script>
+</body>
+</html>
